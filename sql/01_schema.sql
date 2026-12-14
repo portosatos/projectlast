@@ -374,7 +374,8 @@ CREATE TABLE invoices (
     visit_id      INT           UNIQUE REFERENCES visits(visit_id) ON DELETE SET NULL,
     owner_id      INT           NOT NULL REFERENCES owners(owner_id) ON DELETE RESTRICT,
     issued_at     TIMESTAMP     NOT NULL DEFAULT LOCALTIMESTAMP,
-    due_date      DATE          NOT NULL DEFAULT (CURRENT_DATE + 14),
+    -- filled by trigger fn_invoice_number() as issued_at + 14 days
+    due_date      DATE          NOT NULL,
     status        invoice_status NOT NULL DEFAULT 'draft',
     -- Totals are maintained by triggers from invoice_items and payments.
     subtotal      NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (subtotal >= 0),

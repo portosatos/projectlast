@@ -3,7 +3,7 @@
 -- Purpose: demo data.
 --   Part A  reference tables (roles, species, services, medications, ...)
 --   Part B  staff, clients, patients
---   Part C  ~8 months of generated clinical and financial history
+--   Part C  ~14 months of generated clinical and financial history
 --   Part D  future appointments, reminders, stock levels
 --   Part E  sequence resync + statistics
 --
@@ -87,18 +87,18 @@ INSERT INTO services (service_id, code, name_ru, category, price, duration_min) 
  (21, 'GROOM-01','Груминг',                          'Уход',         1200,  60);
 
 INSERT INTO medications (medication_id, name_ru, form, unit, price, stock_qty, reorder_level, expiry_date) VALUES
- (1,  'Амоксициллин 15%',   'инъекция',  'мл',  420, 4000, 20, CURRENT_DATE + 400),
- (2,  'Цефтриаксон',        'инъекция',  'фл',  250, 4000, 25, CURRENT_DATE + 300),
- (3,  'Метронидазол',       'таблетка',  'шт',  180, 4000, 40, CURRENT_DATE + 520),
- (4,  'Дексаметазон',       'инъекция',  'мл',  200, 4000, 20, CURRENT_DATE + 210),
- (5,  'Гепатовет',          'суспензия', 'мл',  650, 4000, 10, CURRENT_DATE + 180),
- (6,  'Мильбемакс',         'таблетка',  'шт',  350, 4000, 30, CURRENT_DATE + 600),
- (7,  'Фронтлайн Спот-он',  'капли',     'пип', 700, 4000, 15, CURRENT_DATE + 450),
- (8,  'Отибиовин',          'капли',     'фл',  480, 4000, 10, CURRENT_DATE + 95),
- (9,  'Гамавит',            'инъекция',  'мл',  320, 4000, 25, CURRENT_DATE + 365),
- (10, 'Сульфокамфокаин',    'инъекция',  'мл',  210, 4000, 20, CURRENT_DATE + 150),
- (11, 'Квамател',           'таблетка',  'шт',  290, 4000, 20, CURRENT_DATE + 280),
- (12, 'Серения',            'инъекция',  'фл',  950, 4000,  8, CURRENT_DATE + 240);
+ (1,  'Амоксициллин 15%',   'инъекция',  'мл',  420, 20000, 20, CURRENT_DATE + 400),
+ (2,  'Цефтриаксон',        'инъекция',  'фл',  250, 20000, 25, CURRENT_DATE + 300),
+ (3,  'Метронидазол',       'таблетка',  'шт',  180, 20000, 40, CURRENT_DATE + 520),
+ (4,  'Дексаметазон',       'инъекция',  'мл',  200, 20000, 20, CURRENT_DATE + 210),
+ (5,  'Гепатовет',          'суспензия', 'мл',  650, 20000, 10, CURRENT_DATE + 180),
+ (6,  'Мильбемакс',         'таблетка',  'шт',  350, 20000, 30, CURRENT_DATE + 600),
+ (7,  'Фронтлайн Спот-он',  'капли',     'пип', 700, 20000, 15, CURRENT_DATE + 450),
+ (8,  'Отибиовин',          'капли',     'фл',  480, 20000, 10, CURRENT_DATE + 95),
+ (9,  'Гамавит',            'инъекция',  'мл',  320, 20000, 25, CURRENT_DATE + 365),
+ (10, 'Сульфокамфокаин',    'инъекция',  'мл',  210, 20000, 20, CURRENT_DATE + 150),
+ (11, 'Квамател',           'таблетка',  'шт',  290, 20000, 20, CURRENT_DATE + 280),
+ (12, 'Серения',            'инъекция',  'фл',  950, 20000,  8, CURRENT_DATE + 240);
 
 INSERT INTO vaccines (vaccine_id, name_ru, disease, species_id, validity_months, price) VALUES
  (1, 'Нобивак DHPPi',      'Чума, парвовирус, гепатит, парагрипп', 1, 12, 1200),
@@ -169,11 +169,94 @@ INSERT INTO pets (pet_id, owner_id, species_id, breed_id, name, sex, birth_date,
  (19, 11,5, 16, 'Кеша',    'male',   CURRENT_DATE - 400,   0.04, 'зелёный',        NULL,              FALSE),
  (20, 12,6, 17, 'Хома',    'unknown',CURRENT_DATE - 200,   0.05, 'рыжий',          NULL,              FALSE);
 
+-- -----------------------------------------------------------------------------
+-- The 12 clients above are written out in full detail (they are the ones used
+-- in the demo scenario). A real clinic has hundreds, so the rest of the client
+-- base is generated: 288 more owners and ~500 more patients. This gives the
+-- tables enough rows for the index / EXPLAIN demonstration.
+-- -----------------------------------------------------------------------------
+-- The explicit ids above do not advance the identity sequence - do it by hand,
+-- otherwise the generated pets below would collide with pet_id 1..20.
+SELECT setval(pg_get_serial_sequence('pets', 'pet_id'), (SELECT max(pet_id) FROM pets));
+
+DO $clients$
+DECLARE
+    i          INT;
+    v_owner    INT;
+    v_species  INT;
+    v_breed    INT;
+    v_pets     INT;
+    j          INT;
+    first_m TEXT[] := ARRAY['Азамат','Бакыт','Данияр','Эрнис','Руслан','Тимур','Алексей','Максим',
+                            'Нурбек','Улан','Искендер','Марат','Дмитрий','Павел','Санжар','Адилет'];
+    first_f TEXT[] := ARRAY['Айгуль','Бермет','Гульмира','Жанара','Назира','Чолпон','Елена','Ольга',
+                            'Асель','Динара','Мээрим','Салтанат','Татьяна','Ирина','Нуржан','Камила'];
+    last_n  TEXT[] := ARRAY['Абдраимов','Бекболотов','Токтосунов','Касымов','Орозбаев','Сыдыков',
+                            'Иманалиев','Жээнбеков','Смирнов','Кузнецов','Попов','Новиков','Исаков',
+                            'Байсалов','Ногойбаев','Асанбаев','Турдубеков','Мураталиев'];
+    streets TEXT[] := ARRAY['ул. Советская','ул. Московская','ул. Токтогула','пр. Чуй','ул. Жибек Жолу',
+                            'мкр. Джал','мкр. Асанбай','ул. Ахунбаева','ул. Байтик Баатыра','мкр. Тунгуч'];
+    cities  TEXT[] := ARRAY['Бишкек','Бишкек','Бишкек','Бишкек','Кант','Токмок','Лебединовка','Сокулук'];
+    pet_m   TEXT[] := ARRAY['Барсик','Тимон','Граф','Тузик','Бим','Мухтар','Байт','Чарли','Макс','Рич',
+                            'Дружок','Арчи','Марс','Оскар','Том','Бакс','Лаки','Джек','Умка','Кузя'];
+    pet_f   TEXT[] := ARRAY['Багира','Мурка','Алиса','Белла','Дымка','Ника','Ляля','Соня','Ева','Васса',
+                            'Зефирка','Марта','Бусинка','Рыжик','Нюша','Герда','Тиффани','Плюшка'];
+    colors  TEXT[] := ARRAY['чёрный','белый','рыжий','серый','трёхцветный','тигровый','палевый','дымчатый'];
+BEGIN
+    PERFORM setseed(0.31);
+
+    FOR i IN 13..300 LOOP
+        INSERT INTO owners (owner_id, full_name, phone, email, address, city, registered_at)
+        VALUES (
+            i,
+            last_n[1 + floor(random() * array_length(last_n, 1))::int] || ' ' ||
+            CASE WHEN random() < 0.5
+                 THEN first_m[1 + floor(random() * array_length(first_m, 1))::int]
+                 ELSE first_f[1 + floor(random() * array_length(first_f, 1))::int] END,
+            '+996 ' || (500 + floor(random() * 400))::text || ' ' ||
+                       lpad(floor(random() * 1000000)::text, 6, '0'),
+            CASE WHEN random() < 0.4 THEN 'client' || i || '@mail.kg' END,
+            streets[1 + floor(random() * array_length(streets, 1))::int] || ', ' ||
+                (1 + floor(random() * 200))::text,
+            cities[1 + floor(random() * array_length(cities, 1))::int],
+            CURRENT_DATE - (30 + floor(random() * 700))::int
+        );
+
+        v_pets := 1 + floor(random() * 2.4)::int;      -- 1..3 pets per client
+        FOR j IN 1..v_pets LOOP
+            -- 55% dogs, 35% cats, 10% exotic
+            v_species := CASE WHEN random() < 0.55 THEN 1
+                              WHEN random() < 0.78 THEN 2
+                              ELSE 3 + floor(random() * 4)::int END;
+            SELECT breed_id INTO v_breed FROM breeds
+             WHERE species_id = v_species ORDER BY random() LIMIT 1;
+
+            INSERT INTO pets (owner_id, species_id, breed_id, name, sex, birth_date,
+                              weight_kg, color, is_sterilized, is_active)
+            VALUES (
+                i, v_species, v_breed,
+                CASE WHEN random() < 0.5
+                     THEN pet_m[1 + floor(random() * array_length(pet_m, 1))::int]
+                     ELSE pet_f[1 + floor(random() * array_length(pet_f, 1))::int] END,
+                (ARRAY['male','female'])[1 + floor(random() * 2)::int]::pet_sex,
+                CURRENT_DATE - (120 + floor(random() * 3500))::int,
+                round((CASE v_species WHEN 1 THEN 5 + random() * 45
+                                      WHEN 2 THEN 2.5 + random() * 6
+                                      ELSE 0.05 + random() * 2 END)::numeric, 2),
+                colors[1 + floor(random() * array_length(colors, 1))::int],
+                random() < 0.45,
+                random() > 0.06                       -- a few archived patients
+            );
+        END LOOP;
+    END LOOP;
+END
+$clients$;
+
 COMMIT;
 
 
 -- =============================================================================
--- PART C - GENERATED HISTORY (~8 months of real clinic work)
+-- PART C - GENERATED HISTORY (~14 months of real clinic work)
 -- =============================================================================
 -- Every visit goes through the same tables the application writes to, and every
 -- invoice is produced by sp_generate_invoice(), so the demo data proves that
@@ -196,7 +279,8 @@ DECLARE
     v_diag       INT;
     v_emergency  BOOLEAN;
     v_total      NUMERIC;
-    v_hours      INT[] := ARRAY[9, 11, 14, 16];
+    v_paid_at    TIMESTAMP;
+    v_hours      INT[] := ARRAY[9, 10, 11, 12, 14, 15, 16, 17];
     v_complaints TEXT[] := ARRAY[
         'Вялость, отказ от корма вторые сутки',
         'Рвота после кормления',
@@ -213,16 +297,21 @@ DECLARE
 BEGIN
     PERFORM setseed(0.42);   -- reproducible "random" data
 
-    FOR d IN SELECT generate_series(CURRENT_DATE - 240, CURRENT_DATE - 1, INTERVAL '1 day')::date
+    FOR d IN SELECT generate_series(CURRENT_DATE - 420, CURRENT_DATE - 1, INTERVAL '1 day')::date
     LOOP
         CONTINUE WHEN EXTRACT(dow FROM d) = 0;          -- clinic closed on Sunday
 
         FOREACH v_hour IN ARRAY v_hours LOOP
             FOR v_vet IN SELECT vet_id FROM veterinarians ORDER BY vet_id LOOP
 
-                CONTINUE WHEN random() < 0.45;          -- not every slot is booked
+                CONTINUE WHEN random() < 0.15;          -- not every slot is booked
 
-                SELECT pet_id INTO v_pet FROM pets ORDER BY random() LIMIT 1;
+                -- only patients whose owner was already a client on that date
+                SELECT p.pet_id INTO v_pet
+                FROM pets p JOIN owners o ON o.owner_id = p.owner_id
+                WHERE o.registered_at <= d
+                ORDER BY random() LIMIT 1;
+                CONTINUE WHEN v_pet IS NULL;
 
                 v_roll := random();
                 v_status := CASE
@@ -321,12 +410,18 @@ BEGIN
                 -- ---- payment: 84% paid in full, 9% partially, 7% still open -----------------
                 SELECT total INTO v_total FROM invoices WHERE invoice_id = v_invoice;
                 v_roll := random();
+                -- the client pays at the front desk right after the visit
+                SELECT i.issued_at + make_interval(mins => 20 + floor(random() * 90)::int)
+                  INTO v_paid_at
+                  FROM invoices i WHERE i.invoice_id = v_invoice;
+
                 IF v_roll < 0.84 THEN
                     PERFORM sp_register_payment(v_invoice, v_total,
                         (ARRAY['cash','card','bank_transfer'])[1 + floor(random() * 3)::int]::payment_method,
-                        5);
+                        5, NULL, v_paid_at);
                 ELSIF v_roll < 0.93 THEN
-                    PERFORM sp_register_payment(v_invoice, round(v_total / 2, 2), 'cash', 5);
+                    PERFORM sp_register_payment(v_invoice, round(v_total / 2, 2),
+                        'cash', 5, NULL, v_paid_at);
                 END IF;
 
             END LOOP;

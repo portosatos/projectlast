@@ -229,6 +229,11 @@ BEGIN
         NEW.invoice_no := 'INV-' || to_char(NEW.issued_at, 'YYYY')
                           || '-' || lpad(nextval('invoice_no_seq')::text, 5, '0');
     END IF;
+    -- Payment term: 14 days from the day the invoice was issued (NOT from today:
+    -- a column DEFAULT cannot reference another column, a trigger can).
+    IF NEW.due_date IS NULL THEN
+        NEW.due_date := NEW.issued_at::date + 14;
+    END IF;
     RETURN NEW;
 END;
 $$;
@@ -336,6 +341,17 @@ CREATE TRIGGER trg_appointment_status
 -- =============================================================================
 -- 8. STORED PROCEDURES - the core business operations
 -- =============================================================================
+-- Dropped by name first: CREATE OR REPLACE cannot change a function's argument
+-- list, it would silently create a second overload instead.
+DROP FUNCTION IF EXISTS sp_book_appointment(INT, INT, TIMESTAMP, INT, TEXT, INT);
+DROP FUNCTION IF EXISTS sp_start_visit(INT, TEXT);
+DROP FUNCTION IF EXISTS sp_close_visit(INT);
+DROP FUNCTION IF EXISTS sp_generate_invoice(INT, NUMERIC, INT);
+DROP FUNCTION IF EXISTS sp_generate_invoice(INT, NUMERIC, INT, TIMESTAMP);
+DROP FUNCTION IF EXISTS sp_register_payment(INT, NUMERIC, payment_method, INT, TEXT);
+DROP FUNCTION IF EXISTS sp_register_payment(INT, NUMERIC, payment_method, INT, TEXT, TIMESTAMP);
+DROP FUNCTION IF EXISTS sp_refresh_overdue_exams();
+
 
 -- 8.1 Book an appointment -----------------------------------------------------
 -- Validates working hours, the pet, the vet, and relies on the EXCLUDE
@@ -446,7 +462,8 @@ $$;
 CREATE OR REPLACE FUNCTION sp_generate_invoice(
     p_visit_id     INT,
     p_discount_pct NUMERIC DEFAULT 0,
-    p_user_id      INT DEFAULT NULL
+    p_user_id      INT DEFAULT NULL,
+    p_issued_at    TIMESTAMP DEFAULT NULL   -- defaults to the date of the visit
 )
 RETURNS INT
 LANGUAGE plpgsql
@@ -455,13 +472,14 @@ DECLARE
     v_invoice_id INT;
     v_owner_id   INT;
     v_lines      INT;
+    v_visit_date TIMESTAMP;
 BEGIN
     IF EXISTS (SELECT 1 FROM invoices WHERE visit_id = p_visit_id) THEN
         RAISE EXCEPTION 'Для визита % счёт уже выставлен', p_visit_id
             USING ERRCODE = 'unique_violation';
     END IF;
 
-    SELECT p.owner_id INTO v_owner_id
+    SELECT p.owner_id, v.visit_date INTO v_owner_id, v_visit_date
     FROM visits v JOIN pets p ON p.pet_id = v.pet_id
     WHERE v.visit_id = p_visit_id;
 
@@ -469,8 +487,10 @@ BEGIN
         RAISE EXCEPTION 'Визит % не найден', p_visit_id;
     END IF;
 
-    INSERT INTO invoices(visit_id, owner_id, discount_pct, created_by, status)
-    VALUES (p_visit_id, v_owner_id, p_discount_pct, p_user_id, 'draft')
+    INSERT INTO invoices(visit_id, owner_id, issued_at, discount_pct, created_by, status)
+    VALUES (p_visit_id, v_owner_id,
+            COALESCE(p_issued_at, v_visit_date, LOCALTIMESTAMP),
+            p_discount_pct, p_user_id, 'draft')
     RETURNING invoice_id INTO v_invoice_id;
 
     -- Services rendered
@@ -511,7 +531,8 @@ CREATE OR REPLACE FUNCTION sp_register_payment(
     p_amount     NUMERIC,
     p_method     payment_method DEFAULT 'cash',
     p_user_id    INT DEFAULT NULL,
-    p_reference  TEXT DEFAULT NULL
+    p_reference  TEXT DEFAULT NULL,
+    p_paid_at    TIMESTAMP DEFAULT NULL   -- defaults to "now"
 )
 RETURNS INT
 LANGUAGE plpgsql
@@ -546,8 +567,9 @@ BEGIN
             USING ERRCODE = 'check_violation';
     END IF;
 
-    INSERT INTO payments(invoice_id, amount, method, received_by, reference)
-    VALUES (p_invoice_id, p_amount, p_method, p_user_id, p_reference)
+    INSERT INTO payments(invoice_id, amount, method, received_by, reference, paid_at)
+    VALUES (p_invoice_id, p_amount, p_method, p_user_id, p_reference,
+            COALESCE(p_paid_at, LOCALTIMESTAMP))
     RETURNING payment_id INTO v_payment_id;
 
     RETURN v_payment_id;
