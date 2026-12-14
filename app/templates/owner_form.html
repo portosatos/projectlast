@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Новый клиент{% endblock %}
+{% block content %}
+<h1>Регистрация клиента</h1>
+<form method="post" class="card form">
+  <label>ФИО *<input name="full_name" required placeholder="Иванов Иван Иванович"></label>
+  <label>Телефон *<input name="phone" required placeholder="+996 700 123456"></label>
+  <label>Email<input type="email" name="email" placeholder="client@mail.kg"></label>
+  <label>Адрес<input name="address"></label>
+  <label>Город<input name="city" value="Бишкек"></label>
+  <label>Примечания<textarea name="notes" rows="3"></textarea></label>
+  <div class="actions">
+    <button class="btn">Сохранить</button>
+    <a class="btn ghost" href="{{ url_for('owners_list') }}">Отмена</a>
+  </div>
+</form>
+{% endblock %}

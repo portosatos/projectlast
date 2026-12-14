@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Напоминания{% endblock %}
+{% block content %}
+<h1>Напоминания <span class="muted">(просрочено: {{ overdue_count }})</span></h1>
+<p class="hint">Источник — представление <code>v_reminders</code>: объединяет (UNION ALL)
+   сроки ревакцинации и плановые осмотры.</p>
+
+<table class="grid">
+  <thead><tr><th>Тип</th><th>Срок</th><th>Пациент</th><th>Владелец</th>
+             <th>Телефон</th><th>Повод</th><th>Состояние</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ 'вакцинация' if r.kind == 'vaccination' else 'осмотр' }}</td>
+      <td class="{% if r.due_date and r.due_date < today %}bad{% endif %}">{{ r.due_date|dt }}</td>
+      <td><a href="{{ url_for('pet_card', pet_id=r.pet_id) }}">{{ r.pet_name }}</a></td>
+      <td>{{ r.owner_name }}</td>
+      <td class="muted">{{ r.owner_phone }}</td>
+      <td>{{ r.subject }}</td>
+      <td><span class="status {% if r.state in ['просрочена','overdue'] %}s-no_show{% else %}s-scheduled{% endif %}">{{ r.state }}</span></td>
+      <td><a class="btn tiny" href="{{ url_for('appointment_new', pet_id=r.pet_id) }}">записать</a></td>
+    </tr>
+  {% else %}<tr><td colspan="8" class="muted">Напоминаний нет.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

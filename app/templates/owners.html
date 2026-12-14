@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Клиенты{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Клиенты</h1>
+  {% if current_user.role in ['admin','receptionist'] %}
+    <a class="btn" href="{{ url_for('owner_new') }}">+ Новый клиент</a>
+  {% endif %}
+</div>
+
+<form class="searchbar" method="get">
+  <input type="search" name="q" value="{{ search }}" placeholder="Имя или телефон…">
+  <button class="btn">Найти</button>
+  {% if search %}<a class="btn ghost" href="{{ url_for('owners_list') }}">Сбросить</a>{% endif %}
+</form>
+
+<table class="grid">
+  <thead><tr><th>ФИО</th><th>Телефон</th><th>Город</th><th>Питомцев</th>
+             <th>Счетов</th><th>Начислено</th><th>Оплачено</th><th>Долг</th></tr></thead>
+  <tbody>
+  {% for o in owners %}
+    <tr>
+      <td><a href="{{ url_for('owner_card', owner_id=o.owner_id) }}">{{ o.full_name }}</a></td>
+      <td>{{ o.phone }}</td>
+      <td class="muted">{{ o.city }}</td>
+      <td>{{ o.pets_count }}</td>
+      <td>{{ o.invoices_count }}</td>
+      <td>{{ o.billed_total|money }}</td>
+      <td>{{ o.paid_total|money }}</td>
+      <td class="{% if o.balance_due > 0 %}bad{% endif %}">{{ o.balance_due|money }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="muted">Ничего не найдено.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

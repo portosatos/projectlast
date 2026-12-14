@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Сводка клиники</h1>
+
+<div class="kpis">
+  <div class="kpi"><span class="n">{{ stats.today_appointments }}</span><span class="l">приёмов сегодня</span></div>
+  <div class="kpi"><span class="n">{{ stats.today_open }}</span><span class="l">ещё предстоит</span></div>
+  <div class="kpi"><span class="n">{{ stats.today_visits }}</span><span class="l">визитов сегодня</span></div>
+  <div class="kpi"><span class="n">{{ stats.pets }}</span><span class="l">активных пациентов</span></div>
+  <div class="kpi"><span class="n">{{ stats.owners }}</span><span class="l">клиентов</span></div>
+  <div class="kpi ok"><span class="n">{{ stats.today_revenue|money }}</span><span class="l">касса за сегодня</span></div>
+  <div class="kpi warn"><span class="n">{{ stats.receivable|money }}</span><span class="l">дебиторская задолженность</span></div>
+</div>
+
+<div class="cols">
+  <section class="card">
+    <h2>Расписание на сегодня</h2>
+    {% if schedule %}
+    <table class="grid">
+      <thead><tr><th>Время</th><th>Врач</th><th>Пациент</th><th>Владелец</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+      {% for a in schedule %}
+        <tr>
+          <td>{{ a.scheduled_at.strftime('%H:%M') }}</td>
+          <td>{{ a.vet_name }}</td>
+          <td><a href="{{ url_for('pet_card', pet_id=a.pet_id) }}">{{ a.pet_name }}</a>
+              <span class="muted">{{ a.species }}</span></td>
+          <td>{{ a.owner_name }}<br><span class="muted">{{ a.owner_phone }}</span></td>
+          <td><span class="status s-{{ a.status }}">{{ APPT_RU[a.status] }}</span></td>
+          <td>
+            {% if a.visit_id %}
+              <a class="btn tiny" href="{{ url_for('visit_card', visit_id=a.visit_id) }}">медкарта</a>
+            {% elif current_user.role in ['admin','veterinarian'] and a.status in ['scheduled','confirmed'] %}
+              <form method="post" action="{{ url_for('appointment_start', appointment_id=a.appointment_id) }}">
+                <input type="hidden" name="complaint" value="{{ a.reason }}">
+                <button class="btn tiny">начать приём</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">На сегодня приёмов нет.</p>{% endif %}
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>Ближайшие напоминания</h2>
+      {% if reminders %}
+      <table class="grid small">
+        <tbody>
+        {% for r in reminders %}
+          <tr>
+            <td>{{ r.due_date|dt }}</td>
+            <td><a href="{{ url_for('pet_card', pet_id=r.pet_id) }}">{{ r.pet_name }}</a></td>
+            <td>{{ r.subject }}</td>
+            <td><span class="status {% if r.state in ['просрочена','overdue'] %}s-no_show{% else %}s-scheduled{% endif %}">{{ r.state }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <a class="btn tiny" href="{{ url_for('reminders') }}">все напоминания</a>
+      {% else %}<p class="muted">Нет напоминаний.</p>{% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Склад: требует внимания</h2>
+      {% if alerts %}
+      <table class="grid small">
+        <tbody>
+        {% for m in alerts %}
+          <tr><td>{{ m.name_ru }}</td><td class="muted">{{ m.form }}</td>
+              <td>{{ m.stock_qty }}</td>
+              <td><span class="status s-no_show">{{ m.alert }}</span></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<p class="muted">Все позиции в норме.</p>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

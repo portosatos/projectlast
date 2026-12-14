@@ -281,6 +281,11 @@ DECLARE
     v_total      NUMERIC;
     v_paid_at    TIMESTAMP;
     v_hours      INT[] := ARRAY[9, 10, 11, 12, 14, 15, 16, 17];
+    v_idx        INT;
+    -- Complaint i is always paired with diagnosis v_primary[i], so the medical
+    -- records read like real ones instead of random noise.
+    v_primary    INT[] := ARRAY[1, 1, 7, 5, 18, 10, 11, 4, 16, 18, 2, 15];
+    v_secondary  INT[] := ARRAY[13, 15, 4];   -- incidental findings
     v_complaints TEXT[] := ARRAY[
         'Вялость, отказ от корма вторые сутки',
         'Рвота после кормления',
@@ -297,11 +302,15 @@ DECLARE
 BEGIN
     PERFORM setseed(0.42);   -- reproducible "random" data
 
-    FOR d IN SELECT generate_series(CURRENT_DATE - 420, CURRENT_DATE - 1, INTERVAL '1 day')::date
+    -- Today is included so that the dashboard always has a live working day;
+    -- only the hours that have already passed are filled in.
+    FOR d IN SELECT generate_series(CURRENT_DATE - 420, CURRENT_DATE, INTERVAL '1 day')::date
     LOOP
         CONTINUE WHEN EXTRACT(dow FROM d) = 0;          -- clinic closed on Sunday
 
         FOREACH v_hour IN ARRAY v_hours LOOP
+            CONTINUE WHEN d = CURRENT_DATE
+                      AND v_hour >= EXTRACT(hour FROM LOCALTIMESTAMP);
             FOR v_vet IN SELECT vet_id FROM veterinarians ORDER BY vet_id LOOP
 
                 CONTINUE WHEN random() < 0.15;          -- not every slot is booked
@@ -320,12 +329,14 @@ BEGIN
                                 ELSE 'no_show'
                             END::appointment_status;
 
+                v_idx := 1 + floor(random() * array_length(v_complaints, 1))::int;
+
                 INSERT INTO appointments(pet_id, vet_id, scheduled_at, duration_minutes,
                                          status, reason, created_by, cancelled_reason)
                 VALUES (v_pet, v_vet,
                         d + make_interval(hours => v_hour, mins => (floor(random() * 2) * 30)::int),
                         30, v_status,
-                        v_complaints[1 + floor(random() * array_length(v_complaints, 1))::int],
+                        v_complaints[v_idx],
                         5 + floor(random() * 2)::int,
                         CASE WHEN v_status = 'cancelled' THEN 'Отменено владельцем' END)
                 RETURNING appointment_id INTO v_appt;
@@ -351,19 +362,18 @@ BEGIN
                 WHERE a.appointment_id = v_appt
                 RETURNING visit_id INTO v_visit;
 
-                -- ---- diagnoses (1, sometimes 2) ---------------------------------------
-                SELECT diagnosis_id INTO v_diag
-                FROM diagnosis_catalog ORDER BY random() LIMIT 1;
+                -- ---- diagnoses: the primary one matches the complaint -------------------
+                v_diag := v_primary[v_idx];
                 INSERT INTO visit_diagnoses(visit_id, diagnosis_id, is_primary, severity)
                 VALUES (v_visit, v_diag, TRUE,
                         (ARRAY['mild','moderate','severe'])[1 + floor(random() * 3)::int]);
 
+                -- a concomitant finding in a quarter of the visits
                 IF random() < 0.25 THEN
                     INSERT INTO visit_diagnoses(visit_id, diagnosis_id, is_primary, severity)
-                    SELECT v_visit, diagnosis_id, FALSE, 'mild'
-                    FROM diagnosis_catalog
-                    WHERE diagnosis_id <> v_diag
-                    ORDER BY random() LIMIT 1
+                    VALUES (v_visit,
+                            v_secondary[1 + floor(random() * array_length(v_secondary, 1))::int],
+                            FALSE, 'mild')
                     ON CONFLICT DO NOTHING;
                 END IF;
 

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PawCare{% endblock %} — PawCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">🐾 PawCare</a>
+  <nav class="mainnav">
+    {% if current_user.role in ['admin','receptionist','veterinarian'] %}
+      <a href="{{ url_for('schedule') }}">Расписание</a>
+      <a href="{{ url_for('visits_list') }}">Приёмы</a>
+      <a href="{{ url_for('pets_list') }}">Пациенты</a>
+      <a href="{{ url_for('owners_list') }}">Клиенты</a>
+      <a href="{{ url_for('reminders') }}">Напоминания</a>
+    {% endif %}
+    {% if current_user.role in ['admin','receptionist'] %}
+      <a href="{{ url_for('invoices_list') }}">Счета</a>
+    {% endif %}
+    {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('reports') }}">Отчёты</a>
+      <a href="{{ url_for('users_list') }}">Пользователи</a>
+      <a href="{{ url_for('audit') }}">Аудит</a>
+    {% endif %}
+    {% if current_user.role == 'owner' %}
+      <a href="{{ url_for('my_area') }}">Мои питомцы</a>
+    {% endif %}
+  </nav>
+  <div class="userbox">
+    <span class="uname">{{ current_user.full_name }}</span>
+    <span class="role role-{{ current_user.role }}">{{ ROLE_TITLES[current_user.role] }}</span>
+    <a class="logout" href="{{ url_for('logout') }}">Выйти</a>
+  </div>
+</header>
+{% endif %}
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  PawCare · Veterinary Clinic Management System · PostgreSQL + Flask ·
+  AUCA, Databases COM-424.1
+</footer>
+</body>
+</html>

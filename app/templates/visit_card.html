@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% block title %}Приём {{ visit.visit_date|dt }}{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Медкарта: {{ visit.pet_name }}
+    <span class="muted">{{ visit.visit_date|dt }}</span></h1>
+  <div>
+    {% if visit.invoice_id %}
+      <a class="btn" href="{{ url_for('invoice_card', invoice_id=visit.invoice_id) }}">
+        Счёт {{ visit.invoice_no }}</a>
+    {% elif current_user.role in ['admin','receptionist'] %}
+      <form method="post" action="{{ url_for('invoice_generate', visit_id=visit.visit_id) }}" class="inline">
+        <input type="number" name="discount_pct" min="0" max="100" value="0" step="1" style="width:5rem">
+        <button class="btn">Сформировать счёт</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="cols">
+  <section class="card">
+    <h2>Пациент</h2>
+    <dl class="kv">
+      <dt>Пациент</dt><dd><a href="{{ url_for('pet_card', pet_id=visit.pet_id) }}">{{ visit.pet_name }}</a></dd>
+      <dt>Владелец</dt><dd>{{ visit.owner_name }}</dd>
+      <dt>Врач</dt><dd>{{ visit.vet_name }}</dd>
+      <dt>Жалоба</dt><dd>{{ visit.complaint }}</dd>
+      <dt>Итого услуг</dt><dd>{{ visit.services_amount|money }}</dd>
+      <dt>Итого препаратов</dt><dd>{{ visit.medications_amount|money }}</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Осмотр</h2>
+    {% if editable %}
+    <form method="post" action="{{ url_for('visit_update', visit_id=visit.visit_id) }}" class="form">
+      <label>Объективный осмотр<textarea name="examination" rows="4">{{ visit.examination or '' }}</textarea></label>
+      <div class="row3">
+        <label>Вес, кг<input type="number" step="0.01" name="weight_kg" value="{{ visit.weight_kg or '' }}"></label>
+        <label>Температура<input type="number" step="0.1" name="temperature_c" value="{{ visit.temperature_c or '' }}"></label>
+        <label>Пульс<input type="number" name="pulse_bpm" value=""></label>
+      </div>
+      <label>Рекомендации<textarea name="recommendations" rows="3">{{ visit.recommendations or '' }}</textarea></label>
+      <label>Повторный приём<input type="date" name="follow_up_date"
+             value="{{ visit.follow_up_date.isoformat() if visit.follow_up_date else '' }}"></label>
+      <label class="check"><input type="checkbox" name="is_emergency" value="1"
+             {% if visit.is_emergency %}checked{% endif %}> экстренный случай</label>
+      <div class="actions"><button class="btn">Сохранить</button></div>
+    </form>
+    {% else %}
+    <dl class="kv">
+      <dt>Осмотр</dt><dd>{{ visit.examination or '—' }}</dd>
+      <dt>Температура</dt><dd>{{ visit.temperature_c or '—' }}</dd>
+      <dt>Рекомендации</dt><dd>{{ visit.recommendations or '—' }}</dd>
+    </dl>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>Диагнозы</h2>
+  <table class="grid small">
+    <thead><tr><th>Код</th><th>Диагноз</th><th>Категория</th><th>Тяжесть</th><th>Основной</th></tr></thead>
+    <tbody>
+    {% for d in diagnoses %}
+      <tr><td class="muted">{{ d.code }}</td><td>{{ d.name_ru }}</td>
+          <td class="muted">{{ d.category }}</td><td>{{ d.severity }}</td>
+          <td>{{ 'да' if d.is_primary else '' }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">Диагноз не поставлен.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if editable %}
+  <form method="post" action="{{ url_for('visit_add_diagnosis', visit_id=visit.visit_id) }}" class="inline-form">
+    <select name="diagnosis_id" required>
+      <option value="">— диагноз —</option>
+      {% for d in catalog.diagnoses %}<option value="{{ d.diagnosis_id }}">{{ d.code }} · {{ d.name_ru }}</option>{% endfor %}
+    </select>
+    <select name="severity">
+      <option value="mild">лёгкая</option><option value="moderate" selected>средняя</option>
+      <option value="severe">тяжёлая</option><option value="critical">критическая</option>
+    </select>
+    <label class="check"><input type="checkbox" name="is_primary" value="1"> основной</label>
+    <button class="btn tiny">добавить</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Оказанные услуги</h2>
+  <table class="grid small">
+    <thead><tr><th>Код</th><th>Услуга</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead>
+    <tbody>
+    {% for s in services %}
+      <tr><td class="muted">{{ s.code }}</td><td>{{ s.name_ru }}</td><td>{{ s.quantity }}</td>
+          <td>{{ s.unit_price|money }}</td><td>{{ s.line_total|money }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">Услуги не добавлены.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if editable %}
+  <form method="post" action="{{ url_for('visit_add_service', visit_id=visit.visit_id) }}" class="inline-form">
+    <select name="service_id" required>
+      <option value="">— услуга —</option>
+      {% for s in catalog.services %}
+        <option value="{{ s.service_id }}">{{ s.name_ru }} — {{ s.price }} сом</option>
+      {% endfor %}
+    </select>
+    <input type="number" name="quantity" value="1" min="1" style="width:5rem">
+    <button class="btn tiny">добавить</button>
+  </form>
+  <p class="hint">Цена подставляется из прайса триггером <code>fn_fill_service_price()</code>,
+     поэтому изменение прайса не переписывает историю.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Назначения</h2>
+  <table class="grid small">
+    <thead><tr><th>Препарат</th><th>Дозировка</th><th>Приём</th><th>Дней</th>
+               <th>Кол-во</th><th>Сумма</th><th>Выдан</th></tr></thead>
+    <tbody>
+    {% for p in prescriptions %}
+      <tr><td>{{ p.name_ru }} <span class="muted">{{ p.form }}</span></td>
+          <td>{{ p.dosage }}</td><td>{{ p.frequency }}</td><td>{{ p.duration_days }}</td>
+          <td>{{ p.quantity }}</td><td>{{ p.line_total|money }}</td>
+          <td>{{ 'да' if p.is_dispensed else 'нет' }}</td></tr>
+    {% else %}<tr><td colspan="7" class="muted">Назначений нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if editable %}
+  <form method="post" action="{{ url_for('visit_add_prescription', visit_id=visit.visit_id) }}" class="inline-form">
+    <select name="medication_id" required>
+      <option value="">— препарат —</option>
+      {% for m in catalog.medications %}
+        <option value="{{ m.medication_id }}">{{ m.name_ru }} ({{ m.form }}) — склад: {{ m.stock_qty }}</option>
+      {% endfor %}
+    </select>
+    <input name="dosage" placeholder="1 таб." style="width:7rem">
+    <input name="frequency" placeholder="2 раза в день" style="width:9rem">
+    <input type="number" name="duration_days" value="7" min="1" style="width:4rem" title="дней">
+    <input type="number" name="quantity" value="1" min="1" style="width:4rem" title="количество">
+    <button class="btn tiny">назначить</button>
+  </form>
+  <p class="hint">При выставлении счёта препараты списываются со склада триггером
+     <code>fn_dispense_medication()</code>; если на складе не хватает — вся операция откатывается.</p>
+  {% endif %}
+</section>
+
+{% if editable %}
+<section class="card">
+  <h2>Вакцинация в этот приём</h2>
+  <form method="post" action="{{ url_for('visit_add_vaccination', visit_id=visit.visit_id) }}" class="inline-form">
+    <select name="vaccine_id" required>
+      <option value="">— вакцина —</option>
+      {% for v in catalog.vaccines %}
+        <option value="{{ v.vaccine_id }}">{{ v.name_ru }} — {{ v.disease }}</option>
+      {% endfor %}
+    </select>
+    <input name="batch_number" placeholder="серия" style="width:9rem">
+    <button class="btn tiny">записать</button>
+  </form>
+  <p class="hint">Дата ревакцинации считается автоматически по сроку действия вакцины;
+     вакцину «не для этого вида» база не примет.</p>
+</section>
+{% endif %}
+{% endblock %}

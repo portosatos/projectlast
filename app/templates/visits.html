@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Приёмы{% endblock %}
+{% block content %}
+<h1>Последние приёмы</h1>
+<table class="grid">
+  <thead><tr><th>Дата</th><th>Пациент</th><th>Владелец</th><th>Врач</th>
+             <th>Диагнозы</th><th>Услуги</th><th>Счёт</th></tr></thead>
+  <tbody>
+  {% for v in visits %}
+    <tr>
+      <td><a href="{{ url_for('visit_card', visit_id=v.visit_id) }}">{{ v.visit_date|dt }}</a></td>
+      <td><a href="{{ url_for('pet_card', pet_id=v.pet_id) }}">{{ v.pet_name }}</a></td>
+      <td class="muted">{{ v.owner_name }}</td>
+      <td>{{ v.vet_name }}</td>
+      <td class="wrap">{{ v.diagnoses or '—' }}</td>
+      <td>{{ v.services_amount|money }}</td>
+      <td>{% if v.invoice_id %}
+            <a href="{{ url_for('invoice_card', invoice_id=v.invoice_id) }}">{{ v.invoice_no }}</a>
+            <span class="status s-{{ v.invoice_status }}">{{ INV_RU[v.invoice_status] }}</span>
+          {% else %}<span class="muted">не выставлен</span>{% endif %}</td>
+    </tr>
+  {% else %}<tr><td colspan="7" class="muted">Приёмов нет.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

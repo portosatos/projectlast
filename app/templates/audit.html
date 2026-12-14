@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Журнал изменений{% endblock %}
+{% block content %}
+<h1>Журнал изменений (audit_log)</h1>
+<p class="hint">Заполняется триггером <code>fn_audit()</code>: хранит старую и новую
+   версии строки в JSONB. Поиск по JSONB ускоряет GIN-индекс.</p>
+
+<form class="searchbar" method="get">
+  <select name="table">
+    <option value="">все таблицы</option>
+    {% for t in tables %}
+      <option value="{{ t.table_name }}" {% if table == t.table_name %}selected{% endif %}>
+        {{ t.table_name }} ({{ t.changes }})
+      </option>
+    {% endfor %}
+  </select>
+  <button class="btn">Показать</button>
+</form>
+
+<table class="grid small">
+  <thead><tr><th>#</th><th>Когда</th><th>Таблица</th><th>Запись</th><th>Действие</th>
+             <th>Кто</th><th>Статус: было → стало</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td class="muted">{{ r.audit_id }}</td>
+      <td>{{ r.changed_at.strftime('%d.%m.%Y %H:%M:%S') }}</td>
+      <td><code>{{ r.table_name }}</code></td>
+      <td class="muted">{{ r.record_id }}</td>
+      <td>{{ r.action }}</td>
+      <td class="muted">{{ r.changed_by }}</td>
+      <td>{% if r.status_after %}{{ r.status_before or '—' }} → <strong>{{ r.status_after }}</strong>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

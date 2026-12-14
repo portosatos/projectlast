@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block content %}
+<div class="card error-page">
+  <h1>403 — Доступ запрещён</h1>
+  <p>Ваша роль <strong>{{ ROLE_TITLES[current_user.role] if current_user else '—' }}</strong>
+     не имеет прав на этот раздел.</p>
+  <p class="hint">Разграничение доступа работает на двух уровнях: в приложении
+     (декоратор <code>@roles(...)</code>) и в самой БД (GRANT/REVOKE + Row Level Security).</p>
+  <a class="btn" href="{{ url_for('dashboard') }}">На главную</a>
+</div>
+{% endblock %}

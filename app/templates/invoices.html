@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Счета{% endblock %}
+{% block content %}
+<h1>Счета и оплаты</h1>
+
+<div class="kpis">
+  <div class="kpi"><span class="n">{{ totals.billed|money }}</span><span class="l">начислено всего</span></div>
+  <div class="kpi ok"><span class="n">{{ totals.paid|money }}</span><span class="l">получено</span></div>
+  <div class="kpi warn"><span class="n">{{ totals.receivable|money }}</span><span class="l">к получению</span></div>
+</div>
+
+<form class="searchbar" method="get">
+  <select name="status">
+    <option value="">все статусы</option>
+    {% for code, title in INV_RU.items() %}
+      <option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ title }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn">Показать</button>
+</form>
+
+<table class="grid">
+  <thead><tr><th>Номер</th><th>Клиент</th><th>Выставлен</th><th>Оплатить до</th>
+             <th>Статус</th><th>Сумма</th><th>Оплачено</th><th>Остаток</th></tr></thead>
+  <tbody>
+  {% for i in invoices %}
+    <tr>
+      <td><a href="{{ url_for('invoice_card', invoice_id=i.invoice_id) }}">{{ i.invoice_no }}</a></td>
+      <td>{{ i.owner_name }}<br><span class="muted">{{ i.phone }}</span></td>
+      <td>{{ i.issued_at|dt }}</td>
+      <td class="{% if i.balance > 0 and i.due_date < today %}bad{% endif %}">{{ i.due_date|dt }}</td>
+      <td><span class="status s-{{ i.status }}">{{ INV_RU[i.status] }}</span></td>
+      <td>{{ i.total|money }}</td>
+      <td>{{ i.paid_amount|money }}</td>
+      <td class="{% if i.balance > 0 %}bad{% endif %}">{{ i.balance|money }}</td>
+    </tr>
+  {% else %}<tr><td colspan="8" class="muted">Счетов нет.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

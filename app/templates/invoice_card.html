@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Счёт {{ invoice.invoice_no }}{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Счёт {{ invoice.invoice_no }}
+    <span class="status s-{{ invoice.status }}">{{ INV_RU[invoice.status] }}</span></h1>
+</div>
+
+<div class="cols">
+  <section class="card">
+    <h2>Реквизиты</h2>
+    <dl class="kv">
+      <dt>Клиент</dt>
+      <dd>{% if current_user.role != 'owner' %}
+            <a href="{{ url_for('owner_card', owner_id=invoice.owner_id) }}">{{ invoice.owner_name }}</a>
+          {% else %}{{ invoice.owner_name }}{% endif %}</dd>
+      <dt>Телефон</dt><dd>{{ invoice.phone }}</dd>
+      {% if invoice.pet_name %}
+        <dt>Пациент</dt><dd><a href="{{ url_for('pet_card', pet_id=invoice.pet_id) }}">{{ invoice.pet_name }}</a></dd>
+      {% endif %}
+      <dt>Выставлен</dt><dd>{{ invoice.issued_at|dt }}</dd>
+      <dt>Оплатить до</dt><dd>{{ invoice.due_date|dt }}</dd>
+      {% if invoice.visit_id %}
+        <dt>Визит</dt><dd><a href="{{ url_for('visit_card', visit_id=invoice.visit_id) }}">{{ invoice.visit_date|dt }}</a></dd>
+      {% endif %}
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Итоги</h2>
+    <dl class="kv">
+      <dt>Сумма позиций</dt><dd>{{ invoice.subtotal|money }}</dd>
+      <dt>Скидка</dt><dd>{{ invoice.discount_pct }} %</dd>
+      <dt>К оплате</dt><dd><strong>{{ invoice.total|money }}</strong></dd>
+      <dt>Оплачено</dt><dd>{{ invoice.paid_amount|money }}</dd>
+      <dt>Остаток</dt>
+      <dd class="{% if invoice.total - invoice.paid_amount > 0 %}bad{% endif %}">
+        {{ (invoice.total - invoice.paid_amount)|money }}</dd>
+    </dl>
+    {% if current_user.role in ['admin','receptionist'] and invoice.status in ['issued','partially_paid'] %}
+      <form method="post" action="{{ url_for('invoice_pay', invoice_id=invoice.invoice_id) }}" class="inline-form">
+        <input type="number" step="0.01" min="0.01" name="amount"
+               value="{{ invoice.total - invoice.paid_amount }}" required style="width:8rem">
+        <select name="method">
+          <option value="cash">наличные</option><option value="card">карта</option>
+          <option value="bank_transfer">перевод</option><option value="insurance">страховка</option>
+        </select>
+        <input name="reference" placeholder="№ чека" style="width:8rem">
+        <button class="btn">Принять оплату</button>
+      </form>
+      <p class="hint">Проверки суммы, статуса и блокировка строки счёта —
+         внутри <code>sp_register_payment()</code>; итоги пересчитывает триггер.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>Позиции счёта</h2>
+  <table class="grid">
+    <thead><tr><th>Тип</th><th>Наименование</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr><td class="muted">{{ {'service':'услуга','medication':'препарат','manual':'прочее'}[it.kind] }}</td>
+          <td>{{ it.description }}</td><td>{{ it.quantity }}</td>
+          <td>{{ it.unit_price|money }}</td><td>{{ it.line_total|money }}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th colspan="4">Итого</th><th>{{ invoice.subtotal|money }}</th></tr></tfoot>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Оплаты</h2>
+  <table class="grid small">
+    <thead><tr><th>Дата</th><th>Сумма</th><th>Способ</th><th>Документ</th><th>Принял</th></tr></thead>
+    <tbody>
+    {% for p in payments %}
+      <tr><td>{{ p.paid_at|dt }}</td><td>{{ p.amount|money }}</td>
+          <td>{{ PAY_RU[p.method] }}</td><td class="muted">{{ p.reference or '—' }}</td>
+          <td class="muted">{{ p.received_by or '—' }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">Оплат не было.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<p class="hint">Вы видите только своих питомцев и свои счета. Это гарантируется
+   не только приложением, но и политиками Row Level Security в самой базе.</p>
+
+<div class="kpis">
+  <div class="kpi"><span class="n">{{ owner.pets_count }}</span><span class="l">питомцев</span></div>
+  <div class="kpi"><span class="n">{{ owner.invoices_count }}</span><span class="l">счетов</span></div>
+  <div class="kpi ok"><span class="n">{{ owner.paid_total|money }}</span><span class="l">оплачено</span></div>
+  <div class="kpi {% if owner.balance_due > 0 %}warn{% endif %}">
+    <span class="n">{{ owner.balance_due|money }}</span><span class="l">к оплате</span></div>
+</div>
+
+<div class="cols">
+  <section class="card">
+    <h2>Мои питомцы</h2>
+    <table class="grid small">
+      <thead><tr><th>Кличка</th><th>Вид</th><th>Возраст</th><th>Визитов</th><th>Последний визит</th></tr></thead>
+      <tbody>
+      {% for p in pets %}
+        <tr><td><a href="{{ url_for('pet_card', pet_id=p.pet_id) }}">{{ p.pet_name }}</a></td>
+            <td>{{ p.species }}</td><td>{{ p.age }}</td>
+            <td>{{ p.visits_count }}</td><td>{{ p.last_visit_at|dt }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Напоминания</h2>
+    <table class="grid small">
+      <tbody>
+      {% for r in reminders %}
+        <tr><td>{{ r.due_date|dt }}</td><td>{{ r.pet_name }}</td><td>{{ r.subject }}</td>
+            <td><span class="status {% if r.state in ['просрочена','overdue'] %}s-no_show{% else %}s-scheduled{% endif %}">{{ r.state }}</span></td></tr>
+      {% else %}<tr><td class="muted">Нет напоминаний.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+{% if upcoming %}
+<section class="card">
+  <h2>Предстоящие приёмы</h2>
+  <table class="grid small">
+    <thead><tr><th>Когда</th><th>Питомец</th><th>Врач</th><th>Кабинет</th><th>Повод</th></tr></thead>
+    <tbody>
+    {% for a in upcoming %}
+      <tr><td>{{ a.scheduled_at|dt }}</td><td>{{ a.pet_name }}</td><td>{{ a.vet_name }}</td>
+          <td>{{ a.room_number or '—' }}</td><td>{{ a.reason }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>История визитов</h2>
+  <table class="grid small">
+    <thead><tr><th>Дата</th><th>Питомец</th><th>Врач</th><th>Диагнозы</th><th>Рекомендации</th></tr></thead>
+    <tbody>
+    {% for v in visits %}
+      <tr><td><a href="{{ url_for('visit_card', visit_id=v.visit_id) }}">{{ v.visit_date|dt }}</a></td>
+          <td>{{ v.pet_name }}</td><td>{{ v.vet_name }}</td>
+          <td class="wrap">{{ v.diagnoses or '—' }}</td>
+          <td class="wrap muted">{{ v.recommendations or '—' }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">Визитов не было.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Мои счета</h2>
+  <table class="grid small">
+    <thead><tr><th>Номер</th><th>Дата</th><th>Оплатить до</th><th>Статус</th><th>Сумма</th><th>Оплачено</th></tr></thead>
+    <tbody>
+    {% for i in invoices %}
+      <tr><td><a href="{{ url_for('invoice_card', invoice_id=i.invoice_id) }}">{{ i.invoice_no }}</a></td>
+          <td>{{ i.issued_at|dt }}</td>
+          <td class="{% if i.status in ['issued','partially_paid'] and i.due_date < today %}bad{% endif %}">{{ i.due_date|dt }}</td>
+          <td><span class="status s-{{ i.status }}">{{ INV_RU[i.status] }}</span></td>
+          <td>{{ i.total|money }}</td><td>{{ i.paid_amount|money }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">Счетов нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

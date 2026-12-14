@@ -1,0 +1,10 @@
+# PawCare dependencies - deliberately minimal.
+#
+# Flask and pg8000 are pure Python: they install on any machine without a
+# compiler, which matters on older macOS.
+# psycopg2-binary is faster and ships as a pre-built wheel; app/db.py uses it
+# when present and falls back to pg8000 otherwise. If psycopg2-binary fails to
+# install on your machine, just remove that line - everything still works.
+Flask>=2.0,<4.0
+pg8000>=1.29
+psycopg2-binary>=2.9 ; platform_python_implementation == "CPython"

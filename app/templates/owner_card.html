@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}{{ owner.full_name }}{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>{{ owner.full_name }}</h1>
+  {% if current_user.role in ['admin','receptionist','veterinarian'] %}
+    <a class="btn" href="{{ url_for('pet_new', owner_id=owner.owner_id) }}">+ Питомец</a>
+  {% endif %}
+</div>
+
+<div class="cols">
+  <section class="card">
+    <h2>Контакты</h2>
+    <dl class="kv">
+      <dt>Телефон</dt><dd>{{ owner.phone }}</dd>
+      <dt>Email</dt><dd>{{ owner.email or '—' }}</dd>
+      <dt>Адрес</dt><dd>{{ owner.address or '—' }}, {{ owner.city }}</dd>
+      <dt>Клиент с</dt><dd>{{ owner.registered_at|dt }}</dd>
+      <dt>Личный кабинет</dt><dd>{{ 'да' if owner.user_id else 'нет' }}</dd>
+      {% if owner.notes %}<dt>Примечания</dt><dd>{{ owner.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Финансы</h2>
+    <dl class="kv">
+      <dt>Начислено</dt><dd>{{ balance.billed_total|money }}</dd>
+      <dt>Оплачено</dt><dd>{{ balance.paid_total|money }}</dd>
+      <dt>Долг</dt><dd class="{% if balance.balance_due > 0 %}bad{% endif %}">{{ balance.balance_due|money }}</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Питомцы ({{ pets|length }})</h2>
+  <table class="grid">
+    <thead><tr><th>Кличка</th><th>Вид</th><th>Порода</th><th>Возраст</th>
+               <th>Вес</th><th>Визитов</th><th>Последний визит</th></tr></thead>
+    <tbody>
+    {% for p in pets %}
+      <tr>
+        <td><a href="{{ url_for('pet_card', pet_id=p.pet_id) }}">{{ p.pet_name }}</a></td>
+        <td>{{ p.species }}</td><td class="muted">{{ p.breed or '—' }}</td>
+        <td>{{ p.age }}</td><td>{{ p.weight_kg or '—' }}</td>
+        <td>{{ p.visits_count }}</td><td>{{ p.last_visit_at|dt }}</td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="muted">Питомцев нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Счета</h2>
+  <table class="grid">
+    <thead><tr><th>Номер</th><th>Дата</th><th>Срок</th><th>Статус</th><th>Сумма</th><th>Оплачено</th></tr></thead>
+    <tbody>
+    {% for i in invoices %}
+      <tr>
+        <td><a href="{{ url_for('invoice_card', invoice_id=i.invoice_id) }}">{{ i.invoice_no }}</a></td>
+        <td>{{ i.issued_at|dt }}</td><td>{{ i.due_date|dt }}</td>
+        <td><span class="status s-{{ i.status }}">{{ INV_RU[i.status] }}</span></td>
+        <td>{{ i.total|money }}</td><td>{{ i.paid_amount|money }}</td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="muted">Счетов нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

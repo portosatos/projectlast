@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Отчёты клиники</h1>
+  <form method="post" action="{{ url_for('reports_refresh') }}">
+    <button class="btn ghost">Обновить матпредставление</button>
+  </form>
+</div>
+
+<section class="card">
+  <h2>1. Выручка по месяцам <span class="muted">(v_revenue_monthly)</span></h2>
+  <table class="grid">
+    <thead><tr><th>Месяц</th><th>Оплат</th><th>Счетов оплачено</th><th>Наличные</th>
+               <th>Карта</th><th>Средний платёж</th><th>Выручка</th></tr></thead>
+    <tbody>
+    {% for r in revenue %}
+      <tr><td>{{ r.month.strftime('%Y-%m') }}</td><td>{{ r.payments_count }}</td>
+          <td>{{ r.invoices_paid }}</td><td>{{ r.cash|money }}</td><td>{{ r.card|money }}</td>
+          <td>{{ r.avg_payment|money }}</td><td><strong>{{ r.revenue|money }}</strong></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>2. KPI по месяцам <span class="muted">(материализованное представление mv_clinic_kpi)</span></h2>
+  <table class="grid">
+    <thead><tr><th>Месяц</th><th>Визитов</th><th>Экстренных</th><th>Пациентов</th>
+               <th>Клиентов</th><th>Начислено</th><th>Собрано</th><th>Средний чек</th></tr></thead>
+    <tbody>
+    {% for k in kpi %}
+      <tr><td>{{ k.month.strftime('%Y-%m') }}</td><td>{{ k.visits }}</td><td>{{ k.emergencies }}</td>
+          <td>{{ k.patients }}</td><td>{{ k.clients }}</td>
+          <td>{{ k.billed|money }}</td><td>{{ k.collected|money }}</td><td>{{ k.avg_bill|money }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<div class="cols">
+  <section class="card">
+    <h2>3. Топ услуг <span class="muted">(v_service_stats)</span></h2>
+    <table class="grid small">
+      <thead><tr><th>Услуга</th><th>Категория</th><th>Раз</th><th>Выручка</th></tr></thead>
+      <tbody>
+      {% for s in services %}
+        <tr><td>{{ s.name_ru }}</td><td class="muted">{{ s.category }}</td>
+            <td>{{ s.times_rendered }}</td><td>{{ s.revenue|money }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>4. Нагрузка врачей <span class="muted">(v_vet_workload)</span></h2>
+    <table class="grid small">
+      <thead><tr><th>Врач</th><th>Визитов</th><th>Пациентов</th><th>Неявок</th><th>Выручка</th></tr></thead>
+      <tbody>
+      {% for v in vets %}
+        <tr><td>{{ v.vet_name }}<br><span class="muted">{{ v.specialization }}</span></td>
+            <td>{{ v.visits_count }}</td><td>{{ v.unique_patients }}</td>
+            <td>{{ v.no_shows }}</td><td>{{ v.revenue_generated|money }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div class="cols">
+  <section class="card">
+    <h2>5. Структура заболеваемости</h2>
+    <table class="grid small">
+      <thead><tr><th>Диагноз</th><th>Категория</th><th>Случаев</th></tr></thead>
+      <tbody>
+      {% for d in diagnoses %}
+        <tr><td>{{ d.name_ru }}</td><td class="muted">{{ d.category }}</td><td>{{ d.cases }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>6. Должники <span class="muted">(v_outstanding_invoices)</span></h2>
+    <table class="grid small">
+      <thead><tr><th>Клиент</th><th>Телефон</th><th>Счетов</th><th>Долг</th><th>Макс. просрочка</th></tr></thead>
+      <tbody>
+      {% for d in debtors %}
+        <tr><td>{{ d.owner_name }}</td><td class="muted">{{ d.owner_phone }}</td>
+            <td>{{ d.invoices }}</td><td class="bad">{{ d.debt|money }}</td>
+            <td>{{ d.max_overdue }} дн.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <h2>7. Лучшие клиенты</h2>
+  <table class="grid small">
+    <thead><tr><th>Клиент</th><th>Телефон</th><th>Питомцев</th><th>Счетов</th>
+               <th>Начислено</th><th>Оплачено</th></tr></thead>
+    <tbody>
+    {% for c in top_clients %}
+      <tr><td>{{ c.full_name }}</td><td class="muted">{{ c.phone }}</td>
+          <td>{{ c.pets_count }}</td><td>{{ c.invoices_count }}</td>
+          <td>{{ c.billed_total|money }}</td><td>{{ c.paid_total|money }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

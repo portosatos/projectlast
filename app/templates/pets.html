@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Пациенты{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Пациенты</h1>
+  <a class="btn" href="{{ url_for('pet_new') }}">+ Новый пациент</a>
+</div>
+
+<form class="searchbar" method="get">
+  <input type="search" name="q" value="{{ search }}" placeholder="Кличка, владелец или телефон…">
+  <button class="btn">Найти</button>
+  {% if search %}<a class="btn ghost" href="{{ url_for('pets_list') }}">Сбросить</a>{% endif %}
+</form>
+
+<table class="grid">
+  <thead><tr><th>Кличка</th><th>Вид / порода</th><th>Пол</th><th>Возраст</th>
+             <th>Владелец</th><th>Телефон</th><th>Визитов</th><th>Последний визит</th></tr></thead>
+  <tbody>
+  {% for p in pets %}
+    <tr {% if not p.is_active %}class="archived"{% endif %}>
+      <td><a href="{{ url_for('pet_card', pet_id=p.pet_id) }}">{{ p.pet_name }}</a></td>
+      <td>{{ p.species }} <span class="muted">{{ p.breed or '' }}</span></td>
+      <td>{{ {'male':'самец','female':'самка','unknown':'—'}[p.sex] }}</td>
+      <td>{{ p.age }}</td>
+      <td><a href="{{ url_for('owner_card', owner_id=p.owner_id) }}">{{ p.owner_name }}</a></td>
+      <td class="muted">{{ p.owner_phone }}</td>
+      <td>{{ p.visits_count }}</td>
+      <td>{{ p.last_visit_at|dt }}</td>
+    </tr>
+  {% else %}<tr><td colspan="8" class="muted">Ничего не найдено.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

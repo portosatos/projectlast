@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Запись на приём{% endblock %}
+{% block content %}
+<h1>Запись на приём</h1>
+<p class="hint">Проверки выполняет функция <code>sp_book_appointment()</code>: рабочие часы
+   (09:00–19:00, кроме воскресенья), активность пациента и, главное, отсутствие
+   пересечения по времени у врача (ограничение <code>EXCLUDE … USING gist</code>).</p>
+
+<form method="post" class="card form">
+  <label>Пациент *
+    <select name="pet_id" required>
+      <option value="">— выберите пациента —</option>
+      {% for p in pets %}
+        <option value="{{ p.pet_id }}" {% if preset_pet == p.pet_id %}selected{% endif %}>
+          {{ p.pet_name }} ({{ p.species }}) — {{ p.owner_name }}, {{ p.owner_phone }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Врач *
+    <select name="vet_id" required>
+      {% for v in vets %}<option value="{{ v.vet_id }}">{{ v.full_name }} — {{ v.specialization }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Дата и время *<input type="datetime-local" name="scheduled_at" required></label>
+  <label>Длительность, мин
+    <select name="duration_minutes">
+      <option value="20">20</option><option value="30" selected>30</option>
+      <option value="60">60</option><option value="90">90</option>
+    </select>
+  </label>
+  <label>Повод обращения *<input name="reason" required placeholder="Плановый осмотр"></label>
+  <div class="actions">
+    <button class="btn">Записать</button>
+    <a class="btn ghost" href="{{ url_for('schedule') }}">Отмена</a>
+  </div>
+</form>
+{% endblock %}

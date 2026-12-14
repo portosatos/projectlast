@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Пользователи и роли</h1>
+  <a class="btn" href="{{ url_for('user_new') }}">+ Новый пользователь</a>
+</div>
+
+<table class="grid">
+  <thead><tr><th>ФИО</th><th>Email</th><th>Роль</th><th>Телефон</th>
+             <th>Активен</th><th>Последний вход</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr {% if not u.is_active %}class="archived"{% endif %}>
+      <td>{{ u.full_name }}</td>
+      <td><code>{{ u.email }}</code></td>
+      <td><span class="role role-{{ u.role }}">{{ u.title_ru }}</span></td>
+      <td class="muted">{{ u.phone or '—' }}</td>
+      <td>{{ 'да' if u.is_active else 'нет' }}</td>
+      <td class="muted">{{ u.last_login_at|dt }}</td>
+      <td>
+        <form method="post" action="{{ url_for('user_toggle', user_id=u.user_id) }}">
+          <button class="btn tiny ghost">{{ 'отключить' if u.is_active else 'включить' }}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p class="hint">Ролям приложения соответствуют роли PostgreSQL
+   (<code>pawcare_admin</code>, <code>pawcare_vet</code>, <code>pawcare_reception</code>,
+   <code>pawcare_owner</code>) с собственными GRANT/REVOKE и политиками RLS —
+   см. <code>sql/05_security.sql</code>.</p>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Расписание{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <h1>Расписание на {{ day.strftime('%d.%m.%Y') }}</h1>
+  {% if current_user.role in ['admin','receptionist','veterinarian'] %}
+    <a class="btn" href="{{ url_for('appointment_new') }}">+ Записать на приём</a>
+  {% endif %}
+</div>
+
+<form class="searchbar" method="get">
+  <a class="btn ghost" href="{{ url_for('schedule', day=prev_day, vet_id=vet_filter) }}">← вчера</a>
+  <input type="date" name="day" value="{{ day.isoformat() }}">
+  <a class="btn ghost" href="{{ url_for('schedule', day=next_day, vet_id=vet_filter) }}">завтра →</a>
+  {% if current_user.role != 'veterinarian' %}
+  <select name="vet_id">
+    <option value="">все врачи</option>
+    {% for v in vets %}
+      <option value="{{ v.vet_id }}" {% if vet_filter == v.vet_id %}selected{% endif %}>{{ v.full_name }}</option>
+    {% endfor %}
+  </select>
+  {% endif %}
+  <button class="btn">Показать</button>
+</form>
+
+<table class="grid">
+  <thead><tr><th>Время</th><th>Врач</th><th>Каб.</th><th>Пациент</th><th>Владелец</th>
+             <th>Повод</th><th>Статус</th><th>Действия</th></tr></thead>
+  <tbody>
+  {% for a in rows %}
+    <tr>
+      <td><strong>{{ a.scheduled_at.strftime('%H:%M') }}</strong>–{{ a.ends_at.strftime('%H:%M') }}</td>
+      <td>{{ a.vet_name }}</td>
+      <td class="muted">{{ a.room_number or '—' }}</td>
+      <td><a href="{{ url_for('pet_card', pet_id=a.pet_id) }}">{{ a.pet_name }}</a>
+          <span class="muted">{{ a.species }}</span></td>
+      <td>{{ a.owner_name }}<br><span class="muted">{{ a.owner_phone }}</span></td>
+      <td class="wrap">{{ a.reason }}</td>
+      <td><span class="status s-{{ a.status }}">{{ APPT_RU[a.status] }}</span></td>
+      <td class="actions-cell">
+        {% if a.visit_id %}
+          <a class="btn tiny" href="{{ url_for('visit_card', visit_id=a.visit_id) }}">медкарта</a>
+        {% else %}
+          {% if current_user.role in ['admin','veterinarian'] and a.status in ['scheduled','confirmed'] %}
+            <form method="post" action="{{ url_for('appointment_start', appointment_id=a.appointment_id) }}">
+              <input type="hidden" name="complaint" value="{{ a.reason }}">
+              <button class="btn tiny">начать</button>
+            </form>
+          {% endif %}
+          {% if current_user.role in ['admin','receptionist'] and a.status in ['scheduled','confirmed'] %}
+            <form method="post" action="{{ url_for('appointment_cancel', appointment_id=a.appointment_id) }}">
+              <button class="btn tiny ghost">отменить</button>
+            </form>
+            <form method="post" action="{{ url_for('appointment_no_show', appointment_id=a.appointment_id) }}">
+              <button class="btn tiny ghost">неявка</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}<tr><td colspan="8" class="muted">На этот день записей нет.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

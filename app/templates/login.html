@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <h1>🐾 PawCare</h1>
+  <p class="sub">Система управления ветеринарной клиникой</p>
+
+  <form method="post" class="card">
+    <label>Email
+      <input type="email" name="email" required autofocus placeholder="admin@pawcare.kg">
+    </label>
+    <label>Пароль
+      <input type="password" name="password" required placeholder="pawcare123">
+    </label>
+    <button type="submit">Войти</button>
+  </form>
+
+  <div class="card demo">
+    <h3>Демонстрационные учётные записи</h3>
+    <p class="hint">пароль у всех: <code>pawcare123</code></p>
+    <table>
+      <tr><td><code>admin@pawcare.kg</code></td><td>Администратор</td></tr>
+      <tr><td><code>petrova@pawcare.kg</code></td><td>Ветеринарный врач (терапевт)</td></tr>
+      <tr><td><code>abdyldaev@pawcare.kg</code></td><td>Ветеринарный врач (хирург)</td></tr>
+      <tr><td><code>reception@pawcare.kg</code></td><td>Регистратор</td></tr>
+      <tr><td><code>ivanov@mail.kg</code></td><td>Владелец животного</td></tr>
+    </table>
+  </div>
+</div>
+{% endblock %}
