@@ -1,0 +1,249 @@
+// PawCare - DBML for https://dbdiagram.io
+// Paste this file into dbdiagram.io and use Export -> PNG/PDF for the report.
+
+Enum appointment_status { scheduled confirmed in_progress completed cancelled no_show }
+Enum invoice_status     { draft issued partially_paid paid cancelled }
+Enum payment_method     { cash card bank_transfer insurance }
+Enum pet_sex            { male female unknown }
+Enum exam_status        { planned done overdue cancelled }
+Enum invoice_item_kind  { service medication manual }
+
+Table roles {
+  role_id int [pk]
+  code varchar [unique, note: 'admin|veterinarian|receptionist|owner']
+  title_ru varchar
+  description text
+}
+
+Table users {
+  user_id int [pk]
+  role_id int [ref: > roles.role_id]
+  email varchar [unique]
+  password_hash varchar [note: 'PBKDF2-SHA256']
+  full_name varchar
+  phone varchar
+  is_active boolean
+  last_login_at timestamptz
+  created_at timestamptz
+}
+
+Table owners {
+  owner_id int [pk]
+  user_id int [unique, ref: - users.user_id]
+  full_name varchar
+  phone varchar
+  email varchar
+  address varchar
+  city varchar
+  registered_at date
+  is_active boolean
+}
+
+Table veterinarians {
+  vet_id int [pk]
+  user_id int [unique, ref: - users.user_id]
+  license_number varchar [unique]
+  specialization varchar
+  hired_on date
+  room_number varchar
+  consult_fee numeric
+}
+
+Table species {
+  species_id int [pk]
+  name_en varchar [unique]
+  name_ru varchar
+}
+
+Table breeds {
+  breed_id int [pk]
+  species_id int [ref: > species.species_id]
+  name_ru varchar
+  indexes { (species_id, name_ru) [unique] }
+}
+
+Table pets {
+  pet_id int [pk]
+  owner_id int [ref: > owners.owner_id]
+  species_id int [ref: > species.species_id]
+  breed_id int [ref: > breeds.breed_id]
+  name varchar
+  sex pet_sex
+  birth_date date
+  weight_kg numeric
+  color varchar
+  microchip_no varchar [unique]
+  is_sterilized boolean
+  is_active boolean
+}
+
+Table appointments {
+  appointment_id int [pk]
+  pet_id int [ref: > pets.pet_id]
+  vet_id int [ref: > veterinarians.vet_id]
+  scheduled_at timestamp
+  duration_minutes int
+  status appointment_status
+  reason varchar
+  created_by int [ref: > users.user_id]
+  slot tsrange [note: 'generated; EXCLUDE USING gist prevents double booking']
+}
+
+Table visits {
+  visit_id int [pk]
+  appointment_id int [unique, ref: - appointments.appointment_id]
+  pet_id int [ref: > pets.pet_id]
+  vet_id int [ref: > veterinarians.vet_id]
+  visit_date timestamp
+  is_emergency boolean
+  complaint text
+  examination text
+  weight_kg numeric
+  temperature_c numeric
+  pulse_bpm int
+  recommendations text
+  follow_up_date date
+}
+
+Table diagnosis_catalog {
+  diagnosis_id int [pk]
+  code varchar [unique]
+  name_ru varchar
+  category varchar
+  description text
+}
+
+Table visit_diagnoses {
+  visit_id int [ref: > visits.visit_id]
+  diagnosis_id int [ref: > diagnosis_catalog.diagnosis_id]
+  is_primary boolean
+  severity varchar
+  notes text
+  indexes { (visit_id, diagnosis_id) [pk] }
+}
+
+Table services {
+  service_id int [pk]
+  code varchar [unique]
+  name_ru varchar
+  category varchar
+  price numeric
+  duration_min int
+  is_active boolean
+}
+
+Table visit_services {
+  visit_service_id int [pk]
+  visit_id int [ref: > visits.visit_id]
+  service_id int [ref: > services.service_id]
+  quantity int
+  unit_price numeric [note: 'price snapshot']
+  performed_by int [ref: > veterinarians.vet_id]
+  indexes { (visit_id, service_id) [unique] }
+}
+
+Table medications {
+  medication_id int [pk]
+  name_ru varchar
+  form varchar
+  unit varchar
+  price numeric
+  stock_qty int
+  reorder_level int
+  expiry_date date
+  is_active boolean
+}
+
+Table prescriptions {
+  prescription_id int [pk]
+  visit_id int [ref: > visits.visit_id]
+  medication_id int [ref: > medications.medication_id]
+  quantity int
+  unit_price numeric
+  dosage varchar
+  frequency varchar
+  duration_days int
+  instructions text
+  is_dispensed boolean
+  indexes { (visit_id, medication_id) [unique] }
+}
+
+Table vaccines {
+  vaccine_id int [pk]
+  name_ru varchar [unique]
+  disease varchar
+  species_id int [ref: > species.species_id]
+  validity_months int
+  price numeric
+}
+
+Table vaccinations {
+  vaccination_id int [pk]
+  pet_id int [ref: > pets.pet_id]
+  vaccine_id int [ref: > vaccines.vaccine_id]
+  visit_id int [ref: > visits.visit_id]
+  vet_id int [ref: > veterinarians.vet_id]
+  administered_on date
+  next_due_on date [note: 'set by trigger from validity_months']
+  batch_number varchar
+}
+
+Table scheduled_exams {
+  exam_id int [pk]
+  pet_id int [ref: > pets.pet_id]
+  exam_type varchar
+  due_date date
+  status exam_status
+  created_by int [ref: > users.user_id]
+  completed_visit_id int [ref: > visits.visit_id]
+  notes text
+}
+
+Table invoices {
+  invoice_id int [pk]
+  invoice_no varchar [unique]
+  visit_id int [unique, ref: - visits.visit_id]
+  owner_id int [ref: > owners.owner_id]
+  issued_at timestamp
+  due_date date
+  status invoice_status
+  subtotal numeric
+  discount_pct numeric
+  total numeric
+  paid_amount numeric
+  created_by int [ref: > users.user_id]
+}
+
+Table invoice_items {
+  item_id int [pk]
+  invoice_id int [ref: > invoices.invoice_id]
+  kind invoice_item_kind
+  service_id int [ref: > services.service_id]
+  medication_id int [ref: > medications.medication_id]
+  description varchar
+  quantity int
+  unit_price numeric
+  line_total numeric [note: 'generated: quantity * unit_price']
+}
+
+Table payments {
+  payment_id int [pk]
+  invoice_id int [ref: > invoices.invoice_id]
+  amount numeric
+  method payment_method
+  paid_at timestamp
+  reference varchar
+  received_by int [ref: > users.user_id]
+}
+
+Table audit_log {
+  audit_id bigint [pk]
+  table_name varchar
+  record_id varchar
+  action varchar
+  changed_by varchar
+  changed_at timestamptz
+  old_data jsonb
+  new_data jsonb
+  note: 'No foreign keys on purpose: the journal must survive deletions'
+}
