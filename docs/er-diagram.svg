@@ -1,0 +1,697 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2128" height="1205" viewBox="0 0 2128 1205" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+<defs><marker id="one" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M5,1 L5,9" stroke="#64748b" stroke-width="1.6" fill="none"/></marker><marker id="many" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" stroke="#64748b" stroke-width="1.4" fill="none"/></marker></defs>
+<rect width="2128" height="1205" fill="#ffffff"/>
+<text x="56" y="54" font-size="30" font-weight="700" fill="#0f172a">PawCare — ER-диаграмма базы данных</text>
+<text x="56" y="82" font-size="15" fill="#475569">Ветеринарная клиника · PostgreSQL 12+ · 22 таблиц, 36 внешних ключей, 6 ENUM-типов</text>
+<g font-size="12.5" fill="#475569">
+<rect x="56" y="100" width="13" height="13" rx="3" fill="#eff4ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="75" y="111">Пользователи и роли</text>
+<rect x="231.0" y="100" width="13" height="13" rx="3" fill="#edf9f1" stroke="#0f9d58" stroke-width="1.5"/>
+<text x="250.0" y="111">Пациенты и справочники</text>
+<rect x="427.0" y="100" width="13" height="13" rx="3" fill="#fdf4e7" stroke="#b45309" stroke-width="1.5"/>
+<text x="446.0" y="111">Приёмы и визиты</text>
+<rect x="574.0" y="100" width="13" height="13" rx="3" fill="#f5f0ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="593.0" y="111">Содержание визита</text>
+<rect x="735.0" y="100" width="13" height="13" rx="3" fill="#fdf0f3" stroke="#be123c" stroke-width="1.5"/>
+<text x="754.0" y="111">Услуги и препараты</text>
+<rect x="903.0" y="100" width="13" height="13" rx="3" fill="#ecf7fa" stroke="#0e7490" stroke-width="1.5"/>
+<text x="922.0" y="111">Счета и оплаты</text>
+<rect x="1043.0" y="100" width="13" height="13" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1062.0" y="111">Аудит</text>
+</g>
+<g fill="none" stroke-width="1.5" opacity="0.72">
+<path d="M56,453.2 C-10,453.2 -10,291.8 56,291.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M56,684.8 C-26,684.8 -26,435.8 56,435.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M56,933.8 C-42,933.8 -42,435.8 56,435.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M398,479.5 C332,479.5 332,335.5 398,335.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M398,606.0 C348,606.0 358,667.2 308,667.2" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M398,623.5 C300,623.5 300,335.5 398,335.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M398,641.0 C332,641.0 332,462.0 398,462.0" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,204.2 C690,204.2 700,588.5 650,588.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,221.8 C524,221.8 524,916.2 308,916.2" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,309.2 C524,309.2 524,435.8 308,435.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,470.8 C674,470.8 674,186.8 740,186.8" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,488.2 C690,488.2 700,588.5 650,588.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,505.8 C524,505.8 524,916.2 308,916.2" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1082,318.0 C1032,318.0 1042,453.2 992,453.2" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1082,335.5 C1000,335.5 1000,479.5 1082,479.5" stroke="#7c3aed" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1082,658.5 C1032,658.5 1042,453.2 992,453.2" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1334,676.0 C1384,676.0 1374,346.2 1424,346.2" stroke="#be123c" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1082,728.5 C695,728.5 695,916.2 308,916.2" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1082,855.0 C1032,855.0 1042,453.2 992,453.2" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1334,872.5 C1384,872.5 1374,542.8 1424,542.8" stroke="#be123c" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M398,942.5 C316,942.5 316,335.5 398,335.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,789.8 C690,789.8 700,588.5 650,588.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,807.2 C690,807.2 700,890.0 650,890.0" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,824.8 C642,824.8 642,453.2 740,453.2" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,842.2 C524,842.2 524,916.2 308,916.2" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,1021.2 C690,1021.2 700,588.5 650,588.5" stroke="#0f9d58" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,1091.2 C524,1091.2 524,435.8 308,435.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M740,1108.8 C674,1108.8 674,453.2 740,453.2" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1424,809.2 C1208,809.2 1208,453.2 992,453.2" stroke="#b45309" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1424,826.8 C866,826.8 866,667.2 308,667.2" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1424,966.8 C866,966.8 866,435.8 308,435.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1766,398.8 C1716,398.8 1726,774.2 1676,774.2" stroke="#be123c" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1766,433.8 C1716,433.8 1726,346.2 1676,346.2" stroke="#be123c" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1766,451.2 C1716,451.2 1726,542.8 1676,542.8" stroke="#be123c" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1766,630.2 C1716,630.2 1726,774.2 1676,774.2" stroke="#be123c" marker-start="url(#many)" marker-end="url(#one)"/>
+<path d="M1766,717.8 C1037,717.8 1037,435.8 308,435.8" stroke="#2563eb" marker-start="url(#many)" marker-end="url(#one)"/>
+</g>
+<g>
+<rect x="56" y="255.0" width="252" height="98.0" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<path d="M56,283.0 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#2563eb"/>
+<text x="66" y="274.0" font-size="13.5" font-weight="700" fill="#ffffff">roles</text>
+<text x="298" y="274.0" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Роли</text>
+<rect x="57.6" y="283.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="295.5" font-size="11.5" font-weight="700" fill="#1e293b">role_id</text>
+<text x="298" y="295.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="295.5" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">PK</text>
+<text x="66" y="313.0" font-size="11.5" font-weight="400" fill="#1e293b">code</text>
+<text x="298" y="313.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(20)</text>
+<rect x="57.6" y="318.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="330.5" font-size="11.5" font-weight="400" fill="#1e293b">title_ru</text>
+<text x="298" y="330.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<text x="66" y="348.0" font-size="11.5" font-weight="400" fill="#1e293b">description</text>
+<text x="298" y="348.0" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+</g>
+<g>
+<rect x="56" y="399.0" width="252" height="185.5" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<path d="M56,427.0 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#2563eb"/>
+<text x="66" y="418.0" font-size="13.5" font-weight="700" fill="#ffffff">users</text>
+<text x="298" y="418.0" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Учётные записи</text>
+<rect x="57.6" y="427.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="439.5" font-size="11.5" font-weight="700" fill="#1e293b">user_id</text>
+<text x="298" y="439.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="439.5" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">PK</text>
+<text x="66" y="457.0" font-size="11.5" font-weight="400" fill="#334155">role_id</text>
+<text x="298" y="457.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="457.0" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">FK</text>
+<rect x="57.6" y="462.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="474.5" font-size="11.5" font-weight="400" fill="#1e293b">email</text>
+<text x="298" y="474.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="66" y="492.0" font-size="11.5" font-weight="400" fill="#1e293b">password_hash</text>
+<text x="298" y="492.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(255)</text>
+<rect x="57.6" y="497.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="509.5" font-size="11.5" font-weight="400" fill="#1e293b">full_name</text>
+<text x="298" y="509.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="66" y="527.0" font-size="11.5" font-weight="400" fill="#1e293b">phone</text>
+<text x="298" y="527.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(25)</text>
+<rect x="57.6" y="532.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="544.5" font-size="11.5" font-weight="400" fill="#1e293b">is_active</text>
+<text x="298" y="544.5" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+<text x="66" y="562.0" font-size="11.5" font-weight="400" fill="#1e293b">last_login_at</text>
+<text x="298" y="562.0" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp with time zone</text>
+<rect x="57.6" y="567.0" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="579.5" font-size="11.5" font-weight="400" fill="#1e293b">created_at</text>
+<text x="298" y="579.5" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp with time zone</text>
+</g>
+<g>
+<rect x="56" y="630.5" width="252" height="203.0" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<path d="M56,658.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#2563eb"/>
+<text x="66" y="649.5" font-size="13.5" font-weight="700" fill="#ffffff">owners</text>
+<text x="298" y="649.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Владельцы</text>
+<rect x="57.6" y="658.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="671.0" font-size="11.5" font-weight="700" fill="#1e293b">owner_id</text>
+<text x="298" y="671.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="671.0" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">PK</text>
+<text x="66" y="688.5" font-size="11.5" font-weight="400" fill="#334155">user_id</text>
+<text x="298" y="688.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="688.5" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">FK</text>
+<rect x="57.6" y="693.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="706.0" font-size="11.5" font-weight="400" fill="#1e293b">full_name</text>
+<text x="298" y="706.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="66" y="723.5" font-size="11.5" font-weight="400" fill="#1e293b">phone</text>
+<text x="298" y="723.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(25)</text>
+<rect x="57.6" y="728.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="741.0" font-size="11.5" font-weight="400" fill="#1e293b">email</text>
+<text x="298" y="741.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="66" y="758.5" font-size="11.5" font-weight="400" fill="#1e293b">address</text>
+<text x="298" y="758.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(200)</text>
+<rect x="57.6" y="763.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="776.0" font-size="11.5" font-weight="400" fill="#1e293b">city</text>
+<text x="298" y="776.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<text x="66" y="793.5" font-size="11.5" font-weight="400" fill="#1e293b">notes</text>
+<text x="298" y="793.5" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+<rect x="57.6" y="798.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="811.0" font-size="11.5" font-weight="400" fill="#1e293b">registered_at</text>
+<text x="298" y="811.0" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<text x="66" y="828.5" font-size="11.5" font-weight="400" fill="#1e293b">is_active</text>
+<text x="298" y="828.5" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+</g>
+<g>
+<rect x="56" y="879.5" width="252" height="150.5" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<path d="M56,907.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#2563eb"/>
+<text x="66" y="898.5" font-size="13.5" font-weight="700" fill="#ffffff">veterinarians</text>
+<text x="298" y="898.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Ветеринары</text>
+<rect x="57.6" y="907.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="920.0" font-size="11.5" font-weight="700" fill="#1e293b">vet_id</text>
+<text x="298" y="920.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="920.0" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">PK</text>
+<text x="66" y="937.5" font-size="11.5" font-weight="400" fill="#334155">user_id</text>
+<text x="298" y="937.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="254" y="937.5" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="end">FK</text>
+<rect x="57.6" y="942.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="955.0" font-size="11.5" font-weight="400" fill="#1e293b">license_number</text>
+<text x="298" y="955.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(30)</text>
+<text x="66" y="972.5" font-size="11.5" font-weight="400" fill="#1e293b">specialization</text>
+<text x="298" y="972.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(80)</text>
+<rect x="57.6" y="977.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="990.0" font-size="11.5" font-weight="400" fill="#1e293b">hired_on</text>
+<text x="298" y="990.0" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<text x="66" y="1007.5" font-size="11.5" font-weight="400" fill="#1e293b">room_number</text>
+<text x="298" y="1007.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(10)</text>
+<rect x="57.6" y="1012.5" width="248.8" height="17.5" fill="#eff4ff" opacity="0.55"/>
+<text x="66" y="1025.0" font-size="11.5" font-weight="400" fill="#1e293b">consult_fee</text>
+<text x="298" y="1025.0" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+</g>
+<g>
+<rect x="398" y="298.75" width="252" height="80.5" rx="7" fill="#ffffff" stroke="#0f9d58" stroke-width="1.6"/>
+<path d="M398,326.75 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#0f9d58"/>
+<text x="408" y="317.75" font-size="13.5" font-weight="700" fill="#ffffff">species</text>
+<text x="640" y="317.75" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Виды животных</text>
+<rect x="399.6" y="326.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="339.25" font-size="11.5" font-weight="700" fill="#1e293b">species_id</text>
+<text x="640" y="339.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="339.25" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">PK</text>
+<text x="408" y="356.75" font-size="11.5" font-weight="400" fill="#1e293b">name_en</text>
+<text x="640" y="356.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(40)</text>
+<rect x="399.6" y="361.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="374.25" font-size="11.5" font-weight="400" fill="#1e293b">name_ru</text>
+<text x="640" y="374.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(40)</text>
+</g>
+<g>
+<rect x="398" y="425.25" width="252" height="80.5" rx="7" fill="#ffffff" stroke="#0f9d58" stroke-width="1.6"/>
+<path d="M398,453.25 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#0f9d58"/>
+<text x="408" y="444.25" font-size="13.5" font-weight="700" fill="#ffffff">breeds</text>
+<text x="640" y="444.25" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Породы</text>
+<rect x="399.6" y="453.25" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="465.75" font-size="11.5" font-weight="700" fill="#1e293b">breed_id</text>
+<text x="640" y="465.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="465.75" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">PK</text>
+<text x="408" y="483.25" font-size="11.5" font-weight="400" fill="#334155">species_id</text>
+<text x="640" y="483.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="483.25" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">FK</text>
+<rect x="399.6" y="488.25" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="500.75" font-size="11.5" font-weight="400" fill="#1e293b">name_ru</text>
+<text x="640" y="500.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+</g>
+<g>
+<rect x="398" y="551.75" width="252" height="255.5" rx="7" fill="#ffffff" stroke="#0f9d58" stroke-width="1.6"/>
+<path d="M398,579.75 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#0f9d58"/>
+<text x="408" y="570.75" font-size="13.5" font-weight="700" fill="#ffffff">pets</text>
+<text x="640" y="570.75" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Пациенты</text>
+<rect x="399.6" y="579.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="592.25" font-size="11.5" font-weight="700" fill="#1e293b">pet_id</text>
+<text x="640" y="592.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="592.25" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">PK</text>
+<text x="408" y="609.75" font-size="11.5" font-weight="400" fill="#334155">owner_id</text>
+<text x="640" y="609.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="609.75" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">FK</text>
+<rect x="399.6" y="614.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="627.25" font-size="11.5" font-weight="400" fill="#334155">species_id</text>
+<text x="640" y="627.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="627.25" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">FK</text>
+<text x="408" y="644.75" font-size="11.5" font-weight="400" fill="#334155">breed_id</text>
+<text x="640" y="644.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="644.75" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">FK</text>
+<rect x="399.6" y="649.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="662.25" font-size="11.5" font-weight="400" fill="#1e293b">name</text>
+<text x="640" y="662.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<text x="408" y="679.75" font-size="11.5" font-weight="400" fill="#1e293b">sex</text>
+<text x="640" y="679.75" font-size="9.5" fill="#94a3b8" text-anchor="end">pet_sex</text>
+<rect x="399.6" y="684.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="697.25" font-size="11.5" font-weight="400" fill="#1e293b">birth_date</text>
+<text x="640" y="697.25" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<text x="408" y="714.75" font-size="11.5" font-weight="400" fill="#1e293b">weight_kg</text>
+<text x="640" y="714.75" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<rect x="399.6" y="719.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="732.25" font-size="11.5" font-weight="400" fill="#1e293b">color</text>
+<text x="640" y="732.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(40)</text>
+<text x="408" y="749.75" font-size="11.5" font-weight="400" fill="#1e293b">microchip_no</text>
+<text x="640" y="749.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(20)</text>
+<rect x="399.6" y="754.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="767.25" font-size="11.5" font-weight="400" fill="#1e293b">is_sterilized</text>
+<text x="640" y="767.25" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+<text x="408" y="784.75" font-size="11.5" font-weight="400" fill="#1e293b">is_active</text>
+<text x="640" y="784.75" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+<rect x="399.6" y="789.75" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="802.25" font-size="11.5" font-weight="400" fill="#1e293b">created_at</text>
+<text x="640" y="802.25" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp with time zone</text>
+</g>
+<g>
+<rect x="398" y="853.25" width="252" height="133.0" rx="7" fill="#ffffff" stroke="#0f9d58" stroke-width="1.6"/>
+<path d="M398,881.25 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#0f9d58"/>
+<text x="408" y="872.25" font-size="13.5" font-weight="700" fill="#ffffff">vaccines</text>
+<text x="640" y="872.25" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Вакцины</text>
+<rect x="399.6" y="881.25" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="893.75" font-size="11.5" font-weight="700" fill="#1e293b">vaccine_id</text>
+<text x="640" y="893.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="893.75" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">PK</text>
+<text x="408" y="911.25" font-size="11.5" font-weight="400" fill="#1e293b">name_ru</text>
+<text x="640" y="911.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(80)</text>
+<rect x="399.6" y="916.25" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="928.75" font-size="11.5" font-weight="400" fill="#1e293b">disease</text>
+<text x="640" y="928.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(80)</text>
+<text x="408" y="946.25" font-size="11.5" font-weight="400" fill="#334155">species_id</text>
+<text x="640" y="946.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="596" y="946.25" font-size="8.5" font-weight="700" fill="#0f9d58" text-anchor="end">FK</text>
+<rect x="399.6" y="951.25" width="248.8" height="17.5" fill="#edf9f1" opacity="0.55"/>
+<text x="408" y="963.75" font-size="11.5" font-weight="400" fill="#1e293b">validity_months</text>
+<text x="640" y="963.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="408" y="981.25" font-size="11.5" font-weight="400" fill="#1e293b">price</text>
+<text x="640" y="981.25" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+</g>
+<g>
+<rect x="740" y="150.0" width="252" height="220.5" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<path d="M740,178.0 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#b45309"/>
+<text x="750" y="169.0" font-size="13.5" font-weight="700" fill="#ffffff">appointments</text>
+<text x="982" y="169.0" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Записи на приём</text>
+<rect x="741.6" y="178.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="190.5" font-size="11.5" font-weight="700" fill="#1e293b">appointment_id</text>
+<text x="982" y="190.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="190.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">PK</text>
+<text x="750" y="208.0" font-size="11.5" font-weight="400" fill="#334155">pet_id</text>
+<text x="982" y="208.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="208.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="213.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="225.5" font-size="11.5" font-weight="400" fill="#334155">vet_id</text>
+<text x="982" y="225.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="225.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<text x="750" y="243.0" font-size="11.5" font-weight="400" fill="#1e293b">scheduled_at</text>
+<text x="982" y="243.0" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp</text>
+<rect x="741.6" y="248.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="260.5" font-size="11.5" font-weight="400" fill="#1e293b">duration_minutes</text>
+<text x="982" y="260.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="750" y="278.0" font-size="11.5" font-weight="400" fill="#1e293b">status</text>
+<text x="982" y="278.0" font-size="9.5" fill="#94a3b8" text-anchor="end">appointment_status</text>
+<rect x="741.6" y="283.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="295.5" font-size="11.5" font-weight="400" fill="#1e293b">reason</text>
+<text x="982" y="295.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(200)</text>
+<text x="750" y="313.0" font-size="11.5" font-weight="400" fill="#334155">created_by</text>
+<text x="982" y="313.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="313.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="318.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="330.5" font-size="11.5" font-weight="400" fill="#1e293b">created_at</text>
+<text x="982" y="330.5" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp with time zone</text>
+<text x="750" y="348.0" font-size="11.5" font-weight="400" fill="#1e293b">cancelled_reason</text>
+<text x="982" y="348.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(200)</text>
+<rect x="741.6" y="353.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="365.5" font-size="11.5" font-weight="400" fill="#1e293b">slot</text>
+<text x="982" y="365.5" font-size="9.5" fill="#94a3b8" text-anchor="end">tsrange</text>
+</g>
+<g>
+<rect x="740" y="416.5" width="252" height="273.0" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<path d="M740,444.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#b45309"/>
+<text x="750" y="435.5" font-size="13.5" font-weight="700" fill="#ffffff">visits</text>
+<text x="982" y="435.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Визиты (мед. карта)</text>
+<rect x="741.6" y="444.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="457.0" font-size="11.5" font-weight="700" fill="#1e293b">visit_id</text>
+<text x="982" y="457.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="457.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">PK</text>
+<text x="750" y="474.5" font-size="11.5" font-weight="400" fill="#334155">appointment_id</text>
+<text x="982" y="474.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="474.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="479.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="492.0" font-size="11.5" font-weight="400" fill="#334155">pet_id</text>
+<text x="982" y="492.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="492.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<text x="750" y="509.5" font-size="11.5" font-weight="400" fill="#334155">vet_id</text>
+<text x="982" y="509.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="509.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="514.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="527.0" font-size="11.5" font-weight="400" fill="#1e293b">visit_date</text>
+<text x="982" y="527.0" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp</text>
+<text x="750" y="544.5" font-size="11.5" font-weight="400" fill="#1e293b">is_emergency</text>
+<text x="982" y="544.5" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+<rect x="741.6" y="549.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="562.0" font-size="11.5" font-weight="400" fill="#1e293b">complaint</text>
+<text x="982" y="562.0" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+<text x="750" y="579.5" font-size="11.5" font-weight="400" fill="#1e293b">examination</text>
+<text x="982" y="579.5" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+<rect x="741.6" y="584.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="597.0" font-size="11.5" font-weight="400" fill="#1e293b">weight_kg</text>
+<text x="982" y="597.0" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="750" y="614.5" font-size="11.5" font-weight="400" fill="#1e293b">temperature_c</text>
+<text x="982" y="614.5" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<rect x="741.6" y="619.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="632.0" font-size="11.5" font-weight="400" fill="#1e293b">pulse_bpm</text>
+<text x="982" y="632.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="750" y="649.5" font-size="11.5" font-weight="400" fill="#1e293b">recommendations</text>
+<text x="982" y="649.5" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+<rect x="741.6" y="654.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="667.0" font-size="11.5" font-weight="400" fill="#1e293b">follow_up_date</text>
+<text x="982" y="667.0" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<text x="750" y="684.5" font-size="11.5" font-weight="400" fill="#1e293b">created_at</text>
+<text x="982" y="684.5" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp with time zone</text>
+</g>
+<g>
+<rect x="740" y="735.5" width="252" height="185.5" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<path d="M740,763.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#b45309"/>
+<text x="750" y="754.5" font-size="13.5" font-weight="700" fill="#ffffff">vaccinations</text>
+<text x="982" y="754.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Вакцинации</text>
+<rect x="741.6" y="763.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="776.0" font-size="11.5" font-weight="700" fill="#1e293b">vaccination_id</text>
+<text x="982" y="776.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="776.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">PK</text>
+<text x="750" y="793.5" font-size="11.5" font-weight="400" fill="#334155">pet_id</text>
+<text x="982" y="793.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="793.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="798.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="811.0" font-size="11.5" font-weight="400" fill="#334155">vaccine_id</text>
+<text x="982" y="811.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="811.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<text x="750" y="828.5" font-size="11.5" font-weight="400" fill="#334155">visit_id</text>
+<text x="982" y="828.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="828.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="833.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="846.0" font-size="11.5" font-weight="400" fill="#334155">vet_id</text>
+<text x="982" y="846.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="846.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<text x="750" y="863.5" font-size="11.5" font-weight="400" fill="#1e293b">administered_on</text>
+<text x="982" y="863.5" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<rect x="741.6" y="868.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="881.0" font-size="11.5" font-weight="400" fill="#1e293b">next_due_on</text>
+<text x="982" y="881.0" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<text x="750" y="898.5" font-size="11.5" font-weight="400" fill="#1e293b">batch_number</text>
+<text x="982" y="898.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(30)</text>
+<rect x="741.6" y="903.5" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="916.0" font-size="11.5" font-weight="400" fill="#1e293b">notes</text>
+<text x="982" y="916.0" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+</g>
+<g>
+<rect x="740" y="967.0" width="252" height="168.0" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+<path d="M740,995.0 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#b45309"/>
+<text x="750" y="986.0" font-size="13.5" font-weight="700" fill="#ffffff">scheduled_exams</text>
+<text x="982" y="986.0" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Плановые осмотры</text>
+<rect x="741.6" y="995.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="1007.5" font-size="11.5" font-weight="700" fill="#1e293b">exam_id</text>
+<text x="982" y="1007.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="1007.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">PK</text>
+<text x="750" y="1025.0" font-size="11.5" font-weight="400" fill="#334155">pet_id</text>
+<text x="982" y="1025.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="1025.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="1030.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="1042.5" font-size="11.5" font-weight="400" fill="#1e293b">exam_type</text>
+<text x="982" y="1042.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<text x="750" y="1060.0" font-size="11.5" font-weight="400" fill="#1e293b">due_date</text>
+<text x="982" y="1060.0" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<rect x="741.6" y="1065.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="1077.5" font-size="11.5" font-weight="400" fill="#1e293b">status</text>
+<text x="982" y="1077.5" font-size="9.5" fill="#94a3b8" text-anchor="end">exam_status</text>
+<text x="750" y="1095.0" font-size="11.5" font-weight="400" fill="#334155">created_by</text>
+<text x="982" y="1095.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="1095.0" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<rect x="741.6" y="1100.0" width="248.8" height="17.5" fill="#fdf4e7" opacity="0.55"/>
+<text x="750" y="1112.5" font-size="11.5" font-weight="400" fill="#334155">completed_visit_id</text>
+<text x="982" y="1112.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="938" y="1112.5" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="end">FK</text>
+<text x="750" y="1130.0" font-size="11.5" font-weight="400" fill="#1e293b">notes</text>
+<text x="982" y="1130.0" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+</g>
+<g>
+<rect x="1082" y="281.25" width="252" height="115.5" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<path d="M1082,309.25 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#7c3aed"/>
+<text x="1092" y="300.25" font-size="13.5" font-weight="700" fill="#ffffff">visit_diagnoses</text>
+<text x="1324" y="300.25" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Диагнозы визита</text>
+<rect x="1083.6" y="309.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="321.75" font-size="11.5" font-weight="700" fill="#1e293b">visit_id</text>
+<text x="1324" y="321.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="321.75" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">PK</text>
+<text x="1092" y="339.25" font-size="11.5" font-weight="700" fill="#1e293b">diagnosis_id</text>
+<text x="1324" y="339.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="339.25" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">PK</text>
+<rect x="1083.6" y="344.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="356.75" font-size="11.5" font-weight="400" fill="#1e293b">is_primary</text>
+<text x="1324" y="356.75" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+<text x="1092" y="374.25" font-size="11.5" font-weight="400" fill="#1e293b">severity</text>
+<text x="1324" y="374.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(12)</text>
+<rect x="1083.6" y="379.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="391.75" font-size="11.5" font-weight="400" fill="#1e293b">notes</text>
+<text x="1324" y="391.75" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+</g>
+<g>
+<rect x="1082" y="442.75" width="252" height="115.5" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<path d="M1082,470.75 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#7c3aed"/>
+<text x="1092" y="461.75" font-size="13.5" font-weight="700" fill="#ffffff">diagnosis_catalog</text>
+<text x="1324" y="461.75" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Справочник диагнозов</text>
+<rect x="1083.6" y="470.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="483.25" font-size="11.5" font-weight="700" fill="#1e293b">diagnosis_id</text>
+<text x="1324" y="483.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="483.25" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">PK</text>
+<text x="1092" y="500.75" font-size="11.5" font-weight="400" fill="#1e293b">code</text>
+<text x="1324" y="500.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(12)</text>
+<rect x="1083.6" y="505.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="518.25" font-size="11.5" font-weight="400" fill="#1e293b">name_ru</text>
+<text x="1324" y="518.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="1092" y="535.75" font-size="11.5" font-weight="400" fill="#1e293b">category</text>
+<text x="1324" y="535.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<rect x="1083.6" y="540.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="553.25" font-size="11.5" font-weight="400" fill="#1e293b">description</text>
+<text x="1324" y="553.25" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+</g>
+<g>
+<rect x="1082" y="604.25" width="252" height="150.5" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<path d="M1082,632.25 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#7c3aed"/>
+<text x="1092" y="623.25" font-size="13.5" font-weight="700" fill="#ffffff">visit_services</text>
+<text x="1324" y="623.25" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Оказанные услуги</text>
+<rect x="1083.6" y="632.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="644.75" font-size="11.5" font-weight="700" fill="#1e293b">visit_service_id</text>
+<text x="1324" y="644.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="644.75" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">PK</text>
+<text x="1092" y="662.25" font-size="11.5" font-weight="400" fill="#334155">visit_id</text>
+<text x="1324" y="662.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="662.25" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">FK</text>
+<rect x="1083.6" y="667.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="679.75" font-size="11.5" font-weight="400" fill="#334155">service_id</text>
+<text x="1324" y="679.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="679.75" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">FK</text>
+<text x="1092" y="697.25" font-size="11.5" font-weight="400" fill="#1e293b">quantity</text>
+<text x="1324" y="697.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<rect x="1083.6" y="702.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="714.75" font-size="11.5" font-weight="400" fill="#1e293b">unit_price</text>
+<text x="1324" y="714.75" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1092" y="732.25" font-size="11.5" font-weight="400" fill="#334155">performed_by</text>
+<text x="1324" y="732.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="732.25" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">FK</text>
+<rect x="1083.6" y="737.25" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="749.75" font-size="11.5" font-weight="400" fill="#1e293b">notes</text>
+<text x="1324" y="749.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(200)</text>
+</g>
+<g>
+<rect x="1082" y="800.75" width="252" height="203.0" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<path d="M1082,828.75 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#7c3aed"/>
+<text x="1092" y="819.75" font-size="13.5" font-weight="700" fill="#ffffff">prescriptions</text>
+<text x="1324" y="819.75" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Назначения</text>
+<rect x="1083.6" y="828.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="841.25" font-size="11.5" font-weight="700" fill="#1e293b">prescription_id</text>
+<text x="1324" y="841.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="841.25" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">PK</text>
+<text x="1092" y="858.75" font-size="11.5" font-weight="400" fill="#334155">visit_id</text>
+<text x="1324" y="858.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="858.75" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">FK</text>
+<rect x="1083.6" y="863.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="876.25" font-size="11.5" font-weight="400" fill="#334155">medication_id</text>
+<text x="1324" y="876.25" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1280" y="876.25" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="end">FK</text>
+<text x="1092" y="893.75" font-size="11.5" font-weight="400" fill="#1e293b">quantity</text>
+<text x="1324" y="893.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<rect x="1083.6" y="898.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="911.25" font-size="11.5" font-weight="400" fill="#1e293b">unit_price</text>
+<text x="1324" y="911.25" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1092" y="928.75" font-size="11.5" font-weight="400" fill="#1e293b">dosage</text>
+<text x="1324" y="928.75" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<rect x="1083.6" y="933.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="946.25" font-size="11.5" font-weight="400" fill="#1e293b">frequency</text>
+<text x="1324" y="946.25" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<text x="1092" y="963.75" font-size="11.5" font-weight="400" fill="#1e293b">duration_days</text>
+<text x="1324" y="963.75" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<rect x="1083.6" y="968.75" width="248.8" height="17.5" fill="#f5f0ff" opacity="0.55"/>
+<text x="1092" y="981.25" font-size="11.5" font-weight="400" fill="#1e293b">instructions</text>
+<text x="1324" y="981.25" font-size="9.5" fill="#94a3b8" text-anchor="end">text</text>
+<text x="1092" y="998.75" font-size="11.5" font-weight="400" fill="#1e293b">is_dispensed</text>
+<text x="1324" y="998.75" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+</g>
+<g>
+<rect x="1424" y="309.5" width="252" height="150.5" rx="7" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+<path d="M1424,337.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#be123c"/>
+<text x="1434" y="328.5" font-size="13.5" font-weight="700" fill="#ffffff">services</text>
+<text x="1666" y="328.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Прейскурант услуг</text>
+<rect x="1425.6" y="337.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="350.0" font-size="11.5" font-weight="700" fill="#1e293b">service_id</text>
+<text x="1666" y="350.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1622" y="350.0" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="end">PK</text>
+<text x="1434" y="367.5" font-size="11.5" font-weight="400" fill="#1e293b">code</text>
+<text x="1666" y="367.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(16)</text>
+<rect x="1425.6" y="372.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="385.0" font-size="11.5" font-weight="400" fill="#1e293b">name_ru</text>
+<text x="1666" y="385.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="1434" y="402.5" font-size="11.5" font-weight="400" fill="#1e293b">category</text>
+<text x="1666" y="402.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(40)</text>
+<rect x="1425.6" y="407.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="420.0" font-size="11.5" font-weight="400" fill="#1e293b">price</text>
+<text x="1666" y="420.0" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1434" y="437.5" font-size="11.5" font-weight="400" fill="#1e293b">duration_min</text>
+<text x="1666" y="437.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<rect x="1425.6" y="442.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="455.0" font-size="11.5" font-weight="400" fill="#1e293b">is_active</text>
+<text x="1666" y="455.0" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+</g>
+<g>
+<rect x="1424" y="506.0" width="252" height="185.5" rx="7" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+<path d="M1424,534.0 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#be123c"/>
+<text x="1434" y="525.0" font-size="13.5" font-weight="700" fill="#ffffff">medications</text>
+<text x="1666" y="525.0" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Препараты</text>
+<rect x="1425.6" y="534.0" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="546.5" font-size="11.5" font-weight="700" fill="#1e293b">medication_id</text>
+<text x="1666" y="546.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1622" y="546.5" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="end">PK</text>
+<text x="1434" y="564.0" font-size="11.5" font-weight="400" fill="#1e293b">name_ru</text>
+<text x="1666" y="564.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<rect x="1425.6" y="569.0" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="581.5" font-size="11.5" font-weight="400" fill="#1e293b">form</text>
+<text x="1666" y="581.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(30)</text>
+<text x="1434" y="599.0" font-size="11.5" font-weight="400" fill="#1e293b">unit</text>
+<text x="1666" y="599.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(20)</text>
+<rect x="1425.6" y="604.0" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="616.5" font-size="11.5" font-weight="400" fill="#1e293b">price</text>
+<text x="1666" y="616.5" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1434" y="634.0" font-size="11.5" font-weight="400" fill="#1e293b">stock_qty</text>
+<text x="1666" y="634.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<rect x="1425.6" y="639.0" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="651.5" font-size="11.5" font-weight="400" fill="#1e293b">reorder_level</text>
+<text x="1666" y="651.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1434" y="669.0" font-size="11.5" font-weight="400" fill="#1e293b">expiry_date</text>
+<text x="1666" y="669.0" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<rect x="1425.6" y="674.0" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="686.5" font-size="11.5" font-weight="400" fill="#1e293b">is_active</text>
+<text x="1666" y="686.5" font-size="9.5" fill="#94a3b8" text-anchor="end">boolean</text>
+</g>
+<g>
+<rect x="1424" y="737.5" width="252" height="238.0" rx="7" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+<path d="M1424,765.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#be123c"/>
+<text x="1434" y="756.5" font-size="13.5" font-weight="700" fill="#ffffff">invoices</text>
+<text x="1666" y="756.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Счета</text>
+<rect x="1425.6" y="765.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="778.0" font-size="11.5" font-weight="700" fill="#1e293b">invoice_id</text>
+<text x="1666" y="778.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1622" y="778.0" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="end">PK</text>
+<text x="1434" y="795.5" font-size="11.5" font-weight="400" fill="#1e293b">invoice_no</text>
+<text x="1666" y="795.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(20)</text>
+<rect x="1425.6" y="800.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="813.0" font-size="11.5" font-weight="400" fill="#334155">visit_id</text>
+<text x="1666" y="813.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1622" y="813.0" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="end">FK</text>
+<text x="1434" y="830.5" font-size="11.5" font-weight="400" fill="#334155">owner_id</text>
+<text x="1666" y="830.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1622" y="830.5" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="end">FK</text>
+<rect x="1425.6" y="835.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="848.0" font-size="11.5" font-weight="400" fill="#1e293b">issued_at</text>
+<text x="1666" y="848.0" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp</text>
+<text x="1434" y="865.5" font-size="11.5" font-weight="400" fill="#1e293b">due_date</text>
+<text x="1666" y="865.5" font-size="9.5" fill="#94a3b8" text-anchor="end">date</text>
+<rect x="1425.6" y="870.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="883.0" font-size="11.5" font-weight="400" fill="#1e293b">status</text>
+<text x="1666" y="883.0" font-size="9.5" fill="#94a3b8" text-anchor="end">invoice_status</text>
+<text x="1434" y="900.5" font-size="11.5" font-weight="400" fill="#1e293b">subtotal</text>
+<text x="1666" y="900.5" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<rect x="1425.6" y="905.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="918.0" font-size="11.5" font-weight="400" fill="#1e293b">discount_pct</text>
+<text x="1666" y="918.0" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1434" y="935.5" font-size="11.5" font-weight="400" fill="#1e293b">total</text>
+<text x="1666" y="935.5" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<rect x="1425.6" y="940.5" width="248.8" height="17.5" fill="#fdf0f3" opacity="0.55"/>
+<text x="1434" y="953.0" font-size="11.5" font-weight="400" fill="#1e293b">paid_amount</text>
+<text x="1666" y="953.0" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1434" y="970.5" font-size="11.5" font-weight="400" fill="#334155">created_by</text>
+<text x="1666" y="970.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1622" y="970.5" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="end">FK</text>
+</g>
+<g>
+<rect x="1766" y="344.5" width="252" height="185.5" rx="7" fill="#ffffff" stroke="#0e7490" stroke-width="1.6"/>
+<path d="M1766,372.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#0e7490"/>
+<text x="1776" y="363.5" font-size="13.5" font-weight="700" fill="#ffffff">invoice_items</text>
+<text x="2008" y="363.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Позиции счёта</text>
+<rect x="1767.6" y="372.5" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="385.0" font-size="11.5" font-weight="700" fill="#1e293b">item_id</text>
+<text x="2008" y="385.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="385.0" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">PK</text>
+<text x="1776" y="402.5" font-size="11.5" font-weight="400" fill="#334155">invoice_id</text>
+<text x="2008" y="402.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="402.5" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">FK</text>
+<rect x="1767.6" y="407.5" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="420.0" font-size="11.5" font-weight="400" fill="#1e293b">kind</text>
+<text x="2008" y="420.0" font-size="9.5" fill="#94a3b8" text-anchor="end">invoice_item_kind</text>
+<text x="1776" y="437.5" font-size="11.5" font-weight="400" fill="#334155">service_id</text>
+<text x="2008" y="437.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="437.5" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">FK</text>
+<rect x="1767.6" y="442.5" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="455.0" font-size="11.5" font-weight="400" fill="#334155">medication_id</text>
+<text x="2008" y="455.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="455.0" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">FK</text>
+<text x="1776" y="472.5" font-size="11.5" font-weight="400" fill="#1e293b">description</text>
+<text x="2008" y="472.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(160)</text>
+<rect x="1767.6" y="477.5" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="490.0" font-size="11.5" font-weight="400" fill="#1e293b">quantity</text>
+<text x="2008" y="490.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1776" y="507.5" font-size="11.5" font-weight="400" fill="#1e293b">unit_price</text>
+<text x="2008" y="507.5" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<rect x="1767.6" y="512.5" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="525.0" font-size="11.5" font-weight="400" fill="#1e293b">line_total</text>
+<text x="2008" y="525.0" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+</g>
+<g>
+<rect x="1766" y="576.0" width="252" height="150.5" rx="7" fill="#ffffff" stroke="#0e7490" stroke-width="1.6"/>
+<path d="M1766,604.0 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#0e7490"/>
+<text x="1776" y="595.0" font-size="13.5" font-weight="700" fill="#ffffff">payments</text>
+<text x="2008" y="595.0" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Платежи</text>
+<rect x="1767.6" y="604.0" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="616.5" font-size="11.5" font-weight="700" fill="#1e293b">payment_id</text>
+<text x="2008" y="616.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="616.5" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">PK</text>
+<text x="1776" y="634.0" font-size="11.5" font-weight="400" fill="#334155">invoice_id</text>
+<text x="2008" y="634.0" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="634.0" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">FK</text>
+<rect x="1767.6" y="639.0" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="651.5" font-size="11.5" font-weight="400" fill="#1e293b">amount</text>
+<text x="2008" y="651.5" font-size="9.5" fill="#94a3b8" text-anchor="end">numeric</text>
+<text x="1776" y="669.0" font-size="11.5" font-weight="400" fill="#1e293b">method</text>
+<text x="2008" y="669.0" font-size="9.5" fill="#94a3b8" text-anchor="end">payment_method</text>
+<rect x="1767.6" y="674.0" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="686.5" font-size="11.5" font-weight="400" fill="#1e293b">paid_at</text>
+<text x="2008" y="686.5" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp</text>
+<text x="1776" y="704.0" font-size="11.5" font-weight="400" fill="#1e293b">reference</text>
+<text x="2008" y="704.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(60)</text>
+<rect x="1767.6" y="709.0" width="248.8" height="17.5" fill="#ecf7fa" opacity="0.55"/>
+<text x="1776" y="721.5" font-size="11.5" font-weight="400" fill="#334155">received_by</text>
+<text x="2008" y="721.5" font-size="9.5" fill="#94a3b8" text-anchor="end">integer</text>
+<text x="1964" y="721.5" font-size="8.5" font-weight="700" fill="#0e7490" text-anchor="end">FK</text>
+</g>
+<g>
+<rect x="1766" y="772.5" width="252" height="168.0" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<path d="M1766,800.5 v-21 a7,7 0 0 1 7,-7 h238 a7,7 0 0 1 7,7 v21 z" fill="#475569"/>
+<text x="1776" y="791.5" font-size="13.5" font-weight="700" fill="#ffffff">audit_log</text>
+<text x="2008" y="791.5" font-size="10.5" fill="#ffffff" opacity="0.85" text-anchor="end">Журнал аудита</text>
+<rect x="1767.6" y="800.5" width="248.8" height="17.5" fill="#f1f5f9" opacity="0.55"/>
+<text x="1776" y="813.0" font-size="11.5" font-weight="700" fill="#1e293b">audit_id</text>
+<text x="2008" y="813.0" font-size="9.5" fill="#94a3b8" text-anchor="end">bigint</text>
+<text x="1964" y="813.0" font-size="8.5" font-weight="700" fill="#475569" text-anchor="end">PK</text>
+<text x="1776" y="830.5" font-size="11.5" font-weight="400" fill="#1e293b">table_name</text>
+<text x="2008" y="830.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(40)</text>
+<rect x="1767.6" y="835.5" width="248.8" height="17.5" fill="#f1f5f9" opacity="0.55"/>
+<text x="1776" y="848.0" font-size="11.5" font-weight="400" fill="#1e293b">record_id</text>
+<text x="2008" y="848.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(40)</text>
+<text x="1776" y="865.5" font-size="11.5" font-weight="400" fill="#1e293b">action</text>
+<text x="2008" y="865.5" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(10)</text>
+<rect x="1767.6" y="870.5" width="248.8" height="17.5" fill="#f1f5f9" opacity="0.55"/>
+<text x="1776" y="883.0" font-size="11.5" font-weight="400" fill="#1e293b">changed_by</text>
+<text x="2008" y="883.0" font-size="9.5" fill="#94a3b8" text-anchor="end">varchar(120)</text>
+<text x="1776" y="900.5" font-size="11.5" font-weight="400" fill="#1e293b">changed_at</text>
+<text x="2008" y="900.5" font-size="9.5" fill="#94a3b8" text-anchor="end">timestamp with time zone</text>
+<rect x="1767.6" y="905.5" width="248.8" height="17.5" fill="#f1f5f9" opacity="0.55"/>
+<text x="1776" y="918.0" font-size="11.5" font-weight="400" fill="#1e293b">old_data</text>
+<text x="2008" y="918.0" font-size="9.5" fill="#94a3b8" text-anchor="end">jsonb</text>
+<text x="1776" y="935.5" font-size="11.5" font-weight="400" fill="#1e293b">new_data</text>
+<text x="2008" y="935.5" font-size="9.5" fill="#94a3b8" text-anchor="end">jsonb</text>
+</g>
+<text x="56" y="1177" font-size="12" fill="#64748b">PK — первичный ключ · FK — внешний ключ · линия идёт от «многих» (стрелка) к «одному» (засечка). audit_log намеренно без внешних ключей: журнал должен переживать удаление записей.</text>
+</svg>

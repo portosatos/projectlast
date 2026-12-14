@@ -160,9 +160,13 @@ pawcare/
 │   ├── backup.sh             pg_dump: custom + plain + schema-only
 │   └── restore.sh            pg_restore с проверкой целостности
 └── docs/
-    ├── ER-diagram.md         ER-диаграмма (Mermaid, рисуется на GitHub)
-    ├── pawcare.dbml          та же схема для dbdiagram.io → PNG/PDF
+    ├── er-diagram.svg        ER-диаграмма картинкой (для отчёта и печати)
+    ├── ER-diagram.md         та же схема + Mermaid, рисуется прямо на GitHub
+    ├── er_diagram_render.py  генератор SVG из метаданных базы
+    ├── schema-metadata.json  выгрузка information_schema (вход генератора)
+    ├── pawcare.dbml          схема для dbdiagram.io
     ├── normalization.md      разбор 1НФ → 2НФ → 3НФ
+    ├── presentation.html     презентация к защите (открывается в браузере)
     └── demo-script.md        пошаговый сценарий защиты
 ```
 
@@ -295,7 +299,7 @@ psql -d pawcare -f sql/queries/04_indexing.sql     # EXPLAIN ANALYZE
 
 | Требование | Где смотреть |
 |------------|--------------|
-| ER-диаграмма и нормализованная схема | `docs/ER-diagram.md`, `docs/normalization.md` |
+| ER-диаграмма и нормализованная схема | `docs/er-diagram.svg`, `docs/ER-diagram.md`, `docs/normalization.md` |
 | Реализация в PostgreSQL | `sql/01_schema.sql` … `sql/06_seed.sql` |
 | Базовые SQL-запросы | `sql/queries/01_basic.sql` |
 | Продвинутые SQL-запросы | `sql/queries/02_advanced.sql` |
@@ -305,4 +309,6 @@ psql -d pawcare -f sql/queries/04_indexing.sql     # EXPLAIN ANALYZE
 | Резервное копирование и восстановление | `backup/backup.sh`, `backup/restore.sh` |
 | Полноценное управление процессами клиники | веб-приложение, `app/` |
 
-Сценарий защиты по пунктам — в [`docs/demo-script.md`](docs/demo-script.md).
+Сценарий защиты по пунктам — в [`docs/demo-script.md`](docs/demo-script.md),
+презентация — [`docs/presentation.html`](docs/presentation.html)
+(открыть двойным кликом, листать стрелками ← →).
