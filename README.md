@@ -108,6 +108,7 @@ cd projectlast/pawcare
 | `PostgreSQL server is not running` | запустить Postgres.app или `brew services start postgresql@16` |
 | `role "..." does not exist` | `createuser -s $(whoami)` либо `export PGUSER=postgres` |
 | `pip install psycopg2-binary` падает | не беда: проект сам переключается на **pg8000** — драйвер на чистом Python, который ставится везде |
+| psycopg2 установлен, но падает при подключении | `PAWCARE_DRIVER=pg8000 ./run.sh` — принудительно включает чистый Python |
 | порт 5000 занят (AirPlay) | `PORT=5050 ./run.sh` |
 
 Проект сознательно лёгкий: один процесс Python, никакого Node, никакой сборки

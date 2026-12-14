@@ -18,11 +18,19 @@ from contextlib import contextmanager
 DRIVER = None
 _connect = None
 
-try:                                     # preferred
-    import psycopg2                      # type: ignore
-    DRIVER = "psycopg2"
-    _connect = psycopg2.connect
-except ImportError:                      # pragma: no cover
+# PAWCARE_DRIVER=pg8000 forces the pure-Python driver (useful for testing, or
+# if the compiled one misbehaves on a particular machine).
+_forced = os.environ.get("PAWCARE_DRIVER", "").strip().lower()
+
+if _forced != "pg8000":
+    try:                                 # preferred
+        import psycopg2                  # type: ignore
+        DRIVER = "psycopg2"
+        _connect = psycopg2.connect
+    except ImportError:
+        pass
+
+if _connect is None:                     # fallback, or forced
     try:
         import pg8000.dbapi              # type: ignore
         DRIVER = "pg8000"

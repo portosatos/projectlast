@@ -33,6 +33,9 @@ pg_isready -q || die "PostgreSQL server is not running (start Postgres.app or \
 'brew services start postgresql@16')"
 
 # -------------------------------------------------------------------- schema
+# "... does not exist, skipping" notices are expected on a clean install.
+export PGOPTIONS="--client-min-messages=warning"
+
 say "creating database $DB (existing one will be dropped)"
 psql -d postgres -v ON_ERROR_STOP=1 -q -c "DROP DATABASE IF EXISTS $DB;" \
                                      -c "CREATE DATABASE $DB;"
@@ -52,16 +55,27 @@ psql -d "$DB" -q -c "SELECT 'patients' AS what, count(*) FROM pets
 PY=python3
 command -v $PY >/dev/null 2>&1 || die "python3 not found (install Xcode Command Line Tools: xcode-select --install)"
 
+# The database is ready at this point; a problem with the virtualenv must not
+# undo that, so the Python part is allowed to fail with a clear message.
+set +e
 if [ ! -d .venv ]; then
   say "creating virtualenv .venv"
-  $PY -m venv .venv
+  $PY -m venv .venv || warn "could not create .venv - will install into the system Python"
 fi
+
+if [ -x ./.venv/bin/pip ]; then
+  PIP=./.venv/bin/pip
+else
+  PIP="$PY -m pip"
+fi
+
 say "installing Python packages"
-./.venv/bin/pip install --quiet --upgrade pip
-./.venv/bin/pip install --quiet -r requirements.txt || {
+$PIP install --quiet --upgrade pip >/dev/null 2>&1
+$PIP install --quiet -r requirements.txt || {
   warn "full install failed - falling back to the pure-Python driver"
-  ./.venv/bin/pip install --quiet Flask pg8000
+  $PIP install --quiet Flask pg8000 || die "could not install Flask. Try: $PY -m pip install --user Flask pg8000"
 }
+set -e
 
 [ -f .env ] || { cp .env.example .env; say "created .env from .env.example"; }
 
