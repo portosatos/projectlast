@@ -167,7 +167,8 @@ pawcare/
     ├── pawcare.dbml          схема для dbdiagram.io
     ├── normalization.md      разбор 1НФ → 2НФ → 3НФ
     ├── presentation.html     презентация к защите (открывается в браузере)
-    └── demo-script.md        пошаговый сценарий защиты
+    ├── demo-script.md        пошаговый сценарий защиты
+    └── oracle/               скриншот часов и курсов Oracle MyLearn
 ```
 
 ---
@@ -308,6 +309,7 @@ psql -d pawcare -f sql/queries/04_indexing.sql     # EXPLAIN ANALYZE
 | Пользователи и права в PostgreSQL | `sql/05_security.sql` |
 | Резервное копирование и восстановление | `backup/backup.sh`, `backup/restore.sh` |
 | Полноценное управление процессами клиники | веб-приложение, `app/` |
+| Курсы Oracle (21 час, 30 курсов) | [`docs/oracle/`](docs/oracle/) — скриншот личного кабинета MyLearn |
 
 Сценарий защиты по пунктам — в [`docs/demo-script.md`](docs/demo-script.md),
 презентация — [`docs/presentation.html`](docs/presentation.html)
